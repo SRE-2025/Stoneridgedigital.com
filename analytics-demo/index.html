@@ -49,7 +49,7 @@
 <nav id="nav" class="tabs" aria-label="Report views"></nav>
 <div id="status" role="status" class="sr"></div><div id="content" aria-busy="false"><div class="kpis"><article class="card featured"><div class="metric-name">Sessions</div><div class="number">6,514</div></article><article class="card"><div class="metric-name">Page views</div><div class="number">11,354</div></article><article class="card"><div class="metric-name">Engaged sessions</div><div class="number">3,952</div></article><article class="card"><div class="metric-name">Key events</div><div class="number">253</div></article></div><article class="panel"><h2>Traffic by channel</h2><table><thead><tr><th>Channel</th><th class="num">Sessions</th></tr></thead><tbody><tr><td>Organic Search</td><td class="num">3,191</td></tr><tr><td>Direct</td><td class="num">1,595</td></tr><tr><td>Paid Search</td><td class="num">944</td></tr><tr><td>Referral</td><td class="num">508</td></tr><tr><td>Organic Social</td><td class="num">276</td></tr></tbody></table></article></div>
 <footer><span>Stoneridge Digital <i>/</i> Data center</span><span id="foot-source"></span></footer>
-</main><dialog id="login"><form id="login-form"><div class="dialog-head"><h2>Client access</h2><button type="button" id="close" aria-label="Close">x</button></div><p>Paste the private access link from your Stoneridge team.</p><label for="key">Access link</label><input type="password" id="key" required autocomplete="off"><p id="login-error" role="status"></p><button class="primary" type="submit">Open my dashboard</button></form></dialog><script>'use strict';
+</main><dialog id="login"><form id="login-form"><div class="dialog-head"><h2>Client access</h2><button type="button" id="close" aria-label="Close">×</button></div><p>Paste the private access link from your Stoneridge team.</p><label for="key">Access link</label><input type="password" id="key" required autocomplete="off"><p id="login-error" role="status"></p><button class="primary" type="submit">Open my dashboard</button></form></dialog><script>'use strict';
 window.SampleReports=(()=>{
   const sites=[
     {id:'demo-juniper',name:'Juniper Studio',domain:'juniper.example',type:'sample',searchConfigured:true},
@@ -119,9 +119,9 @@ document.querySelectorAll('[data-icon]').forEach(el=>{el.innerHTML=svg(el.datase
 const P=['#266e4b','#9cc56f','#d7b56c','#72a69c','#586f78','#909ba5','#b2b3bb'];
 const names=['Sessions','Page views','Engaged sessions','Key events'], kinds=['sessions','pages','engaged','outcomes'];
 const fmt=n=>new Intl.NumberFormat('en-US',{maximumFractionDigits:2}).format(n);
-const pct=(a,b)=>b?Number((a/b*100).toFixed(1))+'%':'-';
+const pct=(a,b)=>b?Number((a/b*100).toFixed(1))+'%':'—';
 const day=(s,year=false)=>new Intl.DateTimeFormat('en-US',{month:'short',day:'numeric',...(year?{year:'numeric'}:{}),timeZone:'UTC'}).format(new Date(s+'T00:00:00Z'));
-const span=(a,b)=>day(a,a.slice(0,4)!==b.slice(0,4))+' - '+day(b,true);
+const span=(a,b)=>day(a,a.slice(0,4)!==b.slice(0,4))+' – '+day(b,true);
 let sites = [], agency = false, sample = true, site = null, data = null;
 let view = 'overview', metric = 0, revision = 0, portfolioRows = [];
 let trafficError = '', searchState = { status:'idle' }, evidenceState = { status:'idle' };
@@ -208,19 +208,19 @@ function headings() {
   if(view==='search'){
     const s=searchState.value;
     badge=searchState.status==='ready'?(sample?'Sample search data':s?.snapshot?.source==='saved'?'Saved search snapshot':'Search Console'):searchState.status==='unconfigured'?'Awaiting connection':'Search Console';
-    if(s){intro=span(s.start,s.end)+' � Previous '+span(s.priorStart,s.priorEnd);foot=s.source+' � Retrieved '+timestamp(s.snapshot?.fetchedAt||s.updated);kind=sample?'neutral':s.snapshot?.source==='saved'?'saved':'ready';}
+    if(s){intro=span(s.start,s.end)+' · Previous '+span(s.priorStart,s.priorEnd);foot=s.source+' · Retrieved '+timestamp(s.snapshot?.fetchedAt||s.updated);kind=sample?'neutral':s.snapshot?.source==='saved'?'saved':'ready';}
   } else if(view==='evidence'||site?.type==='evidence'){
     const e=view==='evidence'?evidenceState.value:data;badge='Historical evidence';kind='saved';
-    if(e){intro=e.period||'';foot='Source report � '+day(e.asOf,true);}
+    if(e){intro=e.period||'';foot='Source report · '+day(e.asOf,true);}
   } else if(site?.type==='archive'){
     badge='Archived report';kind='saved';
-    if(data){intro=view==='ads'?span(data.adStart,data.adEnd)+' � Google Ads':span(data.start,data.end)+' � Squarespace Analytics';foot='Source report � '+day(data.end,true);}
+    if(data){intro=view==='ads'?span(data.adStart,data.adEnd)+' · Google Ads':span(data.start,data.end)+' · Squarespace Analytics';foot='Source report · '+day(data.end,true);}
   } else if(data){
-    intro=span(data.start,data.end)+' � Previous '+span(data.priorStart,data.priorEnd);
+    intro=span(data.start,data.end)+' · Previous '+span(data.priorStart,data.priorEnd);
     const snap=data.snapshot;
     badge=sample?'Illustrative data':snap?.source==='saved'?'Saved GA4 snapshot':'Google Analytics 4';
     kind=sample?'neutral':snap?.source==='saved'?'saved':'ready';
-    foot=sample?'Illustrative data � '+day(data.end,true):'GA4 � Retrieved '+timestamp(snap?.fetchedAt||data.updated);
+    foot=sample?'Illustrative data · '+day(data.end,true):'GA4 · Retrieved '+timestamp(snap?.fetchedAt||data.updated);
   } else {badge=site?.type==='unconnected'?'Awaiting connection':trafficError?'Source unavailable':'Loading source';}
   $('intro').textContent=intro;$('foot-source').textContent=foot;stamp(badge,kind);
 }
@@ -251,7 +251,7 @@ async function auxiliary(which) {
 async function load(preferred='overview'){
   const rev=++revision;site=sites.find(s=>s.id===$('site').value);view=allowedViews().includes(preferred)?preferred:'overview';metric=0;
   data=null;trafficError='';searchState={status:'idle'};evidenceState={status:'idle'};
-  $('content').setAttribute('aria-busy','true');$('content').innerHTML='<section class="panel loading">Loading report.</section>';
+  $('content').setAttribute('aria-busy','true');$('content').innerHTML='<section class="panel loading">Loading report…</section>';
   $('download').disabled=true;$('csv').disabled=true;$('download').hidden=!site;
   if(!site){$('nav').hidden=true;await portfolio(rev);return;}
   headings();nav();
@@ -292,7 +292,7 @@ function plot(){
  const xlabels=ticks.map((i,j)=>'<text x="'+xx(i)+'" y="'+(h-4)+'" text-anchor="'+(j===0?'start':j===ticks.length-1?'end':'middle')+'">'+day(data.series[i].date)+'</text>').join('');
  box.innerHTML='<svg class="trend" viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="none" role="img" tabindex="0" aria-label="'+names[metric]+' by day. Use left and right arrow keys for values."><defs><linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#75b787" stop-opacity=".37"/><stop offset="1" stop-color="#75b787" stop-opacity=".03"/></linearGradient></defs>'+grid+'<polygon fill="url(#area)" points="'+l+','+yy(0)+' '+points(a)+' '+xx(a.length-1)+','+yy(0)+'"/><polyline fill="none" stroke="#99a99e" stroke-width="2" stroke-dasharray="5 5" points="'+points(p)+'"/><polyline fill="none" stroke="#217452" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" points="'+points(a)+'"/>'+xlabels+'<g id="cursor" visibility="hidden"><path stroke="#678873" stroke-dasharray="3 3"/><circle r="4" fill="#206a46" stroke="white" stroke-width="2"/></g></svg><div id="tip" class="tip" hidden></div>';
  const svgEl=box.querySelector('svg');let current=0;
- function show(i){current=Math.max(0,Math.min(a.length-1,i));const x=xx(current),cursor=$('cursor');cursor.setAttribute('visibility','visible');cursor.children[0].setAttribute('d','M'+x+' '+t+'V'+(h-b));cursor.children[1].setAttribute('cx',x);cursor.children[1].setAttribute('cy',yy(a[current]));const msg=day(data.series[current].date)+' � '+fmt(a[current])+' / prior '+fmt(p[current]);$('tip').hidden=false;$('tip').textContent=msg;$('tip').style.left=Math.max(80,Math.min(w-80,x))+'px';$('status').textContent=msg;}
+ function show(i){current=Math.max(0,Math.min(a.length-1,i));const x=xx(current),cursor=$('cursor');cursor.setAttribute('visibility','visible');cursor.children[0].setAttribute('d','M'+x+' '+t+'V'+(h-b));cursor.children[1].setAttribute('cx',x);cursor.children[1].setAttribute('cy',yy(a[current]));const msg=day(data.series[current].date)+' · '+fmt(a[current])+' / prior '+fmt(p[current]);$('tip').hidden=false;$('tip').textContent=msg;$('tip').style.left=Math.max(80,Math.min(w-80,x))+'px';$('status').textContent=msg;}
  function hide(){$('cursor').setAttribute('visibility','hidden');$('tip').hidden=true;}
  svgEl.onpointermove=e=>{let pos=e.clientX-svgEl.getBoundingClientRect().left;show(Math.round((pos-l)/iw*(a.length-1)));};svgEl.onpointerleave=hide;svgEl.onfocus=()=>show(current);svgEl.onblur=hide;svgEl.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();show(current+(e.key==='ArrowRight'?1:-1));}};
 }
@@ -303,7 +303,7 @@ function normalHtml(){
  const eventsBox=(limit,more)=>tablePanel('Key events','Recorded occurrences by event name',['Event name','Count','Share of key events'],shareRows(d.events.slice(0,limit),d.totals[3]),[1,2],more?jump('outcomes','Details'):'',d.snapshot?.detailPolicy==='reviewed-only'?'This snapshot contains no reviewed event names.':undefined);
  if(view==='sources')return '<div class="grid-main">'+tablePanel('Traffic by channel','Session default channel group',['Channel','Sessions','Share'],shareRows(d.channels,d.totals[0]),[1,2])+mix(d.channels,d.totals[0],'sessions')+'</div>';
  if(view==='pages')return pageBox(25,false)+(d.pageDetailsEnabled===false?'':'<p class="note">Showing up to 25 page paths. Shares use all page views in the selected period.</p>');
- if(view==='outcomes')return eventsBox(25,false)+brief('How to read this','A person can trigger multiple key events. Confirmed customers, qualified leads and revenue require records from the business's booking, sales or payment system.');
+ if(view==='outcomes')return eventsBox(25,false)+brief('How to read this','A person can trigger multiple key events. Confirmed customers, qualified leads and revenue require records from the business’s booking, sales or payment system.');
  const cards=names.map((n,i)=>card(n,fmt(d.totals[i]),delta(d.totals[i],d.prior[i]),kinds[i],i===0,d.series.map(r=>r.values[i]))).join('');
  const rate=pct(d.totals[2],d.totals[0]);
  const summary=d.totals[0]?fmt(d.activeUsers)+' active users accounted for '+fmt(d.totals[0])+' sessions. '+(lead?lead[0]+' brought in '+fmt(lead[1])+' sessions ('+pct(lead[1],d.totals[0])+' of traffic). ':'')+rate+' of sessions were engaged.':'No sessions were recorded during this period.';
@@ -311,13 +311,13 @@ function normalHtml(){
 }
 function archiveHtml(){
  const d=data,ads=d.ads,totals=Array.from({length:5},(_,i)=>ads.reduce((s,r)=>s+r[i+1],0));
- const adtable=()=>tablePanel('Campaign performance',span(d.adStart,d.adEnd)+' � Google Ads; final day may be partial',['Campaign','Clicks','Impressions','Spend','Calls','Directions'],[...ads,['Total',...totals]].map(([n,c,i,s,ca,dr])=>[n,fmt(c),fmt(i),'$'+fmt(s),ca,dr]),[1,2,3,4,5]);
- const channels=()=>tablePanel('Website traffic by source',span(d.start,d.end)+' � Squarespace',['Channel','Visits','Share'],shareRows(d.channels,d.visits),[1,2]);
+ const adtable=()=>tablePanel('Campaign performance',span(d.adStart,d.adEnd)+' · Google Ads; final day may be partial',['Campaign','Clicks','Impressions','Spend','Calls','Directions'],[...ads,['Total',...totals]].map(([n,c,i,s,ca,dr])=>[n,fmt(c),fmt(i),'$'+fmt(s),ca,dr]),[1,2,3,4,5]);
+ const channels=()=>tablePanel('Website traffic by source',span(d.start,d.end)+' · Squarespace',['Channel','Visits','Share'],shareRows(d.channels,d.visits),[1,2]);
  const notes=()=>tablePanel('Business outcomes','Evidence in the source report',['Measure','Status'],[['Calls reported by Google Ads',fmt(totals[3])],['Direction actions',fmt(totals[4])],['Qualified inquiries','Unverified'],['Attended trials','Unverified'],['New enrollments','Unverified']],[1]);
  if(view==='sources')return '<div class="grid-main">'+channels()+mix(d.channels,d.visits,'visits')+'</div>';
  if(view==='ads')return adtable()+brief('Measurement note',d.note);
  if(view==='outcomes')return notes()+brief('Outcome attribution','A call or direction request indicates interest. The source report did not confirm whether those actions led to a lesson or enrollment.');
- return '<div class="kpis">'+card('Website visits',fmt(d.visits),'<span class="change">+'+d.visitChange+'%</span> vs. prior period','sessions',true)+card('Paid search visits',fmt(d.channels.find(x=>x[0]==='Paid Search')[1]),'Squarespace � website visits','sources')+card('Ad clicks',fmt(totals[0]),esc(span(d.adStart,d.adEnd)),'ads')+card('Reported calls',fmt(totals[3]),esc(span(d.adStart,d.adEnd)),'outcomes')+'</div><div class="grid-main">'+adtable()+mix(d.channels,d.visits,'visits')+'</div><div class="grid-low">'+channels()+notes()+'</div>'+brief('Source',d.source+'. '+d.note);
+ return '<div class="kpis">'+card('Website visits',fmt(d.visits),'<span class="change">+'+d.visitChange+'%</span> vs. prior period','sessions',true)+card('Paid search visits',fmt(d.channels.find(x=>x[0]==='Paid Search')[1]),'Squarespace · website visits','sources')+card('Ad clicks',fmt(totals[0]),esc(span(d.adStart,d.adEnd)),'ads')+card('Reported calls',fmt(totals[3]),esc(span(d.adStart,d.adEnd)),'outcomes')+'</div><div class="grid-main">'+adtable()+mix(d.channels,d.visits,'visits')+'</div><div class="grid-low">'+channels()+notes()+'</div>'+brief('Source',d.source+'. '+d.note);
 }
 function sparkline(values) {
   if(!Array.isArray(values)||values.length<2)return '';
@@ -346,7 +346,7 @@ function evidenceHtml(e){
 }
 const searchNames={clicks:'Search clicks',impressions:'Impressions',ctr:'Click-through rate',position:'Average position'};
 const searchFormats={
-  clicks:fmt,impressions:fmt,ctr:v=>v==null?'-':(v*100).toFixed(1)+'%',position:v=>v==null?'-':v.toFixed(1)
+  clicks:fmt,impressions:fmt,ctr:v=>v==null?'—':(v*100).toFixed(1)+'%',position:v=>v==null?'—':v.toFixed(1)
 };
 function searchCards(s){
   return '<div class="kpis">'+Object.keys(searchNames).map((k,i)=>{
@@ -364,22 +364,22 @@ function searchPages(s){
     (s.pages||[]).map(p=>[p.page,fmt(p.clicks),fmt(p.impressions),searchFormats.ctr(p.ctr),searchFormats.position(p.position)]),[1,2,3,4]);
 }
 function searchHtml(state) {
-  if(state.status==='unconfigured')return sourceProblem('Search visibility awaits connection','The portal needs read-only access to this website's verified Google Search Console property.');
+  if(state.status==='unconfigured')return sourceProblem('Search visibility awaits connection','The portal needs read-only access to this website’s verified Google Search Console property.');
   if(state.status==='unavailable')return sourceProblem('Search report unavailable',state.error||'The search source did not return a report.','<button class="link-btn" data-refresh>Retry search report</button>');
-  if(state.status!=='ready')return '<section class="panel loading">Loading search report.</section>';
+  if(state.status!=='ready')return '<section class="panel loading">Loading search report…</section>';
   const s=state.value, rows=(s.series||[]).filter(r=>r.clicks!=null);
   const peak=rows.reduce((best,r)=>!best||r.clicks>best.clicks?r:best,null);
   const max=Math.max(1,...rows.map(r=>r.clicks));
-  const bars=rows.map(r=>'<i title="'+esc(day(r.date,true)+' � '+fmt(r.clicks)+' clicks')+'" style="height:'+Math.max(r.clicks?2:0,100*r.clicks/max)+'%"></i>').join('');
-  const trend='<article class="panel search-trend">'+panelHead('Daily search clicks','Google Web Search � Pacific reporting dates')+
+  const bars=rows.map(r=>'<i title="'+esc(day(r.date,true)+' · '+fmt(r.clicks)+' clicks')+'" style="height:'+Math.max(r.clicks?2:0,100*r.clicks/max)+'%"></i>').join('');
+  const trend='<article class="panel search-trend">'+panelHead('Daily search clicks','Google Web Search · Pacific reporting dates')+
     (rows.length?'<div class="search-bars" role="img" aria-label="'+esc('Daily organic search clicks. Peak '+fmt(peak.clicks)+' on '+day(peak.date,true))+ '">'+bars+'</div><div class="search-axis"><span>'+day(rows[0].date)+'</span><span>'+day(rows.at(-1).date)+'</span></div>':'<p class="note">No daily rows were available.</p>')+'</article>';
   const explanation='<article class="panel signal-panel"><div class="signal-icon">'+svg('search')+'</div>'+panelHead('Search reach','How often this website appeared in Google')+'<strong>'+fmt(s.totals.impressions)+'</strong><p>'+esc(s.totals.impressions?fmt(s.totals.clicks)+' clicks from '+fmt(s.totals.impressions)+' appearances in organic web search.':'No impressions were reported for this period.')+'</p></article>';
-  return sourceNotice(s,'Search Console')+searchCards(s)+'<div class="grid-main">'+trend+explanation+'</div><div class="spaced">'+searchPages(s)+'</div><p class="note">'+esc(s.source)+' � '+esc(s.freshnessBasis||'Finalized Google Web Search data.')+' � '+esc(s.timeZone||'America/Los_Angeles')+'</p>';
+  return sourceNotice(s,'Search Console')+searchCards(s)+'<div class="grid-main">'+trend+explanation+'</div><div class="spaced">'+searchPages(s)+'</div><p class="note">'+esc(s.source)+' · '+esc(s.freshnessBasis||'Finalized Google Web Search data.')+' · '+esc(s.timeZone||'America/Los_Angeles')+'</p>';
 }
 function trafficHtml(){
   if(trafficError)return sourceProblem('Website analytics unavailable',trafficError,'<button class="link-btn" data-refresh>Retry website analytics</button>'+(site.archiveAvailable?jump('evidence','Open historical evidence'):''));
   if(site.type==='unconnected')return sourceProblem('Website reporting awaits connection','Stoneridge has this website in its directory. A verified analytics property is needed to display its traffic, pages and outcomes.',site.archiveAvailable?jump('evidence','Open historical evidence'):'');
-  if(!data)return '<article class="panel loading">Loading source.</article>';
+  if(!data)return '<article class="panel loading">Loading source…</article>';
   if(site.type==='archive')return archiveHtml();
   if(site.type==='evidence')return evidenceHtml(data);
   return sourceNotice()+normalHtml()+(data.flags?'<p class="note">Google flagged thresholding, grouped data or sampling for this report.</p>':'');
@@ -396,7 +396,7 @@ function render(){
   const hasSource=Boolean(data||searchState.value||evidenceState.value||canSearch(site)||site.archiveAvailable);
   $('download').disabled=!hasSource;
   $('csv').disabled=view==='search'?!searchState.value:view==='evidence'?!evidenceState.value:!data;
-  $('status').textContent=$('title').textContent+' � '+site.name;
+  $('status').textContent=$('title').textContent+' · '+site.name;
 }
 async function navigate(target){
   if(!site||!allowedViews().includes(target))return;
@@ -416,7 +416,7 @@ function buildPortfolioRow(s,r,error) {
 function directoryTable() {
   const query=directoryText.trim().toLowerCase();
   const list=portfolioRows.filter(r=>(directoryFilter==='all'||directoryFilter===r.group||(directoryFilter==='attention'&&['error','pending','saved'].includes(r.group)))&&(!query||(r.s.name+' '+r.s.domain).toLowerCase().includes(query)));
-  const rows=list.map(x=>'<tr><td><b>'+esc(x.s.name)+'</b><small class="domain-line">'+esc(x.s.domain)+'</small></td><td><span class="row-source" data-kind="'+x.group+'">'+esc(x.source)+'</span></td><td>'+(x.start?span(x.start,x.end):x.asOf?'As of '+day(x.asOf,true):'-')+'</td><td class="num">'+(x.traffic===null?'-':fmt(x.traffic)+' '+x.unit)+'</td><td class="num"><button class="link-btn" data-site="'+esc(x.s.id)+'" aria-label="'+esc('Open '+x.s.name+' report')+'">Open</button></td></tr>').join('');
+  const rows=list.map(x=>'<tr><td><b>'+esc(x.s.name)+'</b><small class="domain-line">'+esc(x.s.domain)+'</small></td><td><span class="row-source" data-kind="'+x.group+'">'+esc(x.source)+'</span></td><td>'+(x.start?span(x.start,x.end):x.asOf?'As of '+day(x.asOf,true):'—')+'</td><td class="num">'+(x.traffic===null?'—':fmt(x.traffic)+' '+x.unit)+'</td><td class="num"><button class="link-btn" data-site="'+esc(x.s.id)+'" aria-label="'+esc('Open '+x.s.name+' report')+'">Open</button></td></tr>').join('');
   return '<div class="table-scroll"><table><thead><tr><th>Website</th><th>Traffic source</th><th>Reporting period</th><th class="num">Traffic</th><th></th></tr></thead><tbody>'+rows+'</tbody></table></div>'+(rows?'':'<p class="note">No websites match these filters.</p>');
 }
 async function portfolio(rev){
@@ -431,7 +431,7 @@ async function portfolio(rev){
     const archives=rows.filter(r=>r.group==='archive').length;
     const attention=rows.filter(r=>['error','pending','saved'].includes(r.group)).length;
     const pending=rows.filter(r=>r.group==='loading').length;
-    const remaining=pending?' � '+fmt(pending)+' loading':'';
+    const remaining=pending?' · '+fmt(pending)+' loading':'';
     return card('Websites',fmt(rows.length),'Agency directory','globe',true)+card('Analytics reports',fmt(analytics),'Selected range or saved period'+remaining,'trend')+card('Historical reports',fmt(archives),'Source-dated evidence','pages')+card('Needs review',fmt(attention),'Pending, unavailable or saved','sources');
   }
   const filters=[['all','All sources'],['ready','GA4'],['archive','Historical'],['saved','Saved GA4'],['attention','Needs review']];if(sample)filters.push(['sample','Sample']);
@@ -501,8 +501,8 @@ function trafficExport(d){
   if(site.type==='evidence')return evidenceHtml(d);
   if(site.type==='archive'){
     const sums=Array.from({length:5},(_,i)=>d.ads.reduce((sum,r)=>sum+r[i+1],0));
-    return tablePanel('Website traffic',span(d.start,d.end)+' � Squarespace',['Channel','Visits','Share'],shareRows(d.channels,d.visits),[1,2])+
-      tablePanel('Google Ads',span(d.adStart,d.adEnd)+' � final day may be partial',['Campaign','Clicks','Impressions','Spend USD','Calls','Directions'],[...d.ads,['Total',...sums]],[1,2,3,4,5])+brief('Source report',d.source+'. '+d.note);
+    return tablePanel('Website traffic',span(d.start,d.end)+' · Squarespace',['Channel','Visits','Share'],shareRows(d.channels,d.visits),[1,2])+
+      tablePanel('Google Ads',span(d.adStart,d.adEnd)+' · final day may be partial',['Campaign','Clicks','Impressions','Spend USD','Calls','Directions'],[...d.ads,['Total',...sums]],[1,2,3,4,5])+brief('Source report',d.source+'. '+d.note);
   }
   const metrics=[['Active users',fmt(d.activeUsers),fmt(d.priorActiveUsers)],...names.map((n,i)=>[n,fmt(d.totals[i]),fmt(d.prior[i])])];
   return sourceNotice()+tablePanel('Website activity',span(d.start,d.end)+' compared with '+span(d.priorStart,d.priorEnd),['Metric','Selected','Previous'],metrics,[1,2])+
@@ -511,7 +511,7 @@ function trafficExport(d){
     tablePanel('Measured outcomes','Recorded key event occurrences',['Event','Count','Share of events'],shareRows(d.events,d.totals[3]),[1,2],'',d.snapshot?.detailPolicy==='reviewed-only'?'This snapshot contains no reviewed event names.':undefined)+
     brief('Attribution','Key events can repeat. Confirmed customers and revenue require a reconciled booking, sales or payment source.')+
     (d.flags?'<p class="note">Google flagged thresholding, grouped data or sampling.</p>':'')+
-    '<p class="note">'+esc(d.source)+(d.updated?' � Retrieved '+esc(timestamp(d.updated)):'')+'</p>';
+    '<p class="note">'+esc(d.source)+(d.updated?' · Retrieved '+esc(timestamp(d.updated)):'')+'</p>';
 }
 const exportStyle=':root{color:#19372b;font:16px/1.5 "Segoe UI",Arial,sans-serif}*{box-sizing:border-box}body{max-width:1050px;padding:clamp(16px,4vw,48px);margin:0 auto}header{border-bottom:4px solid #669765;padding-bottom:20px;margin-bottom:24px}header small,.note,small,.panel-head p{color:#4c6354}.masthead{font-weight:650;letter-spacing:.07em;text-transform:uppercase;font-size:12px}h1{font-size:clamp(30px,5vw,50px);line-height:1.1;letter-spacing:-.05em;margin:.3em 0}h2,h3{margin:0 0 6px;line-height:1.25}.panel,.brief,.notice,.source-context{border:1px solid #d7e1d9;border-radius:10px;padding:17px;margin:12px 0}.panel-head p{margin:0 0 8px}.table-scroll{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left;font-size:14px}th,td{border-bottom:1px solid #e1e7df;padding:7px;overflow-wrap:anywhere}.num{text-align:right}p{margin:.45em 0}.eyebrow,.source-context span{font-size:12px;font-weight:650;text-transform:uppercase;letter-spacing:.06em}.section-source{display:flex;gap:7px 15px;flex-wrap:wrap;color:#4c6354;background:#eff4ed;padding:6px 9px;margin:5px 0 12px;font-size:13px}.source-context,.notice,.evidence-metrics{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.empty-mark{display:none}.source-context svg{width:14px;height:14px;fill:none;stroke:currentColor}.evidence-metric{border-left:2px solid #90b795;padding:8px 12px;flex:1;min-width:130px}.evidence-metric>*{display:block}.evidence-metric strong{font-size:24px}.evidence-table,.section-title{margin-top:20px}.section-title{font-size:24px}.note{font-size:13px}footer{border-top:1px solid #cfdbd0;margin-top:20px;padding-top:12px;font-size:13px}@media print{body{padding:0}.table-scroll{overflow:visible}tr,.evidence-metric,.panel-head{break-inside:avoid}thead{display:table-header-group}.section-title,h2,h3{break-after:avoid}}';
 async function downloadReport(){
@@ -530,12 +530,12 @@ async function downloadReport(){
       body+='<h2 class="section-title">Google Search visibility</h2>';
       const s=searchState.value;
       if(s){
-        body+=sourceNotice(s,'Search Console')+tablePanel('Organic web search',span(s.start,s.end)+' compared with '+span(s.priorStart,s.priorEnd)+' � Pacific time',['Metric','Selected','Previous'],Object.keys(searchNames).map(k=>[searchNames[k],searchFormats[k](s.totals[k]),searchFormats[k](s.prior[k])]),[1,2])+searchPages(s)+'<p class="note">'+esc(s.source)+' � Retrieved '+esc(timestamp(s.updated))+'</p>';
+        body+=sourceNotice(s,'Search Console')+tablePanel('Organic web search',span(s.start,s.end)+' compared with '+span(s.priorStart,s.priorEnd)+' · Pacific time',['Metric','Selected','Previous'],Object.keys(searchNames).map(k=>[searchNames[k],searchFormats[k](s.totals[k]),searchFormats[k](s.prior[k])]),[1,2])+searchPages(s)+'<p class="note">'+esc(s.source)+' · Retrieved '+esc(timestamp(s.updated))+'</p>';
       }else body+='<p>'+esc(searchState.error||'Search Console is awaiting a connection.')+'</p>';
     }
     if(evidenceState.value)body+='<h2 class="section-title">Historical evidence</h2>'+evidenceHtml(evidenceState.value);
     else if(site.archiveAvailable&&!historical(site))body+='<p class="note">The historical evidence could not be included in this download.</p>';
-    const output='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'"><title>'+esc(title)+' | Analytics report</title><style>'+exportStyle+'</style></head><body><header><div class="masthead">'+(sample?'Illustrative sample report':'Website performance report')+'</div><h1>'+esc(title)+'</h1><small>'+esc(site.domain)+' � Downloaded '+esc(timestamp(new Date().toISOString()))+'</small></header><main>'+body+'</main><footer>Stoneridge Digital � Client data center</footer></body></html>';
+    const output='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'"><title>'+esc(title)+' | Analytics report</title><style>'+exportStyle+'</style></head><body><header><div class="masthead">'+(sample?'Illustrative sample report':'Website performance report')+'</div><h1>'+esc(title)+'</h1><small>'+esc(site.domain)+' · Downloaded '+esc(timestamp(new Date().toISOString()))+'</small></header><main>'+body+'</main><footer>Stoneridge Digital · Client data center</footer></body></html>';
     saveFile(site.id+'-analytics-'+(reportDate||'report')+'.html',output,'text/html;charset=utf-8');
     $('status').textContent='Downloaded the report for '+title+'.';
   }catch{if(rev===revision)$('status').textContent='The report download failed. Retry the download.';}
