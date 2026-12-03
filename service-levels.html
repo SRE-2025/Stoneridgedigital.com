@@ -38,7 +38,7 @@ img { max-width: 100%; }
 }
 </style>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232f4a37'/%3E%3Cpath d='M6 24 L16 9 L26 24 Z' fill='%23f4eddb'/%3E%3Cpath d='M9 24 L16 13 L23 24 Z' fill='%232f4a37'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/service-levels.css">
+<link rel="stylesheet" href="assets/service-levels.css?v=2">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://stoneridgedigital.com/#organization","name":"Stoneridge Digital","url":"https://stoneridgedigital.com","telephone":"+1-972-313-5141","email":"admin@stoneridgedigital.com","image":"https://stoneridgedigital.com/assets/og-image.png","logo":{"@type":"ImageObject","url":"https://stoneridgedigital.com/assets/mark.png","width":625,"height":454},"description":"Full-service marketing agency for local businesses — custom websites, SEO, paid ads, social media and automation.","areaServed":"United States"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Stoneridge Digital","url":"https://stoneridgedigital.com"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://stoneridgedigital.com/service-levels.html#webpage","url":"https://stoneridgedigital.com/service-levels.html","name":"Marketing Service Levels | Stoneridge Digital","description":"Compare Bronze, Silver, Gold and Platinum marketing packages, from website essentials to full-service local marketing.","isPartOf":{"@type":"WebSite","url":"https://stoneridgedigital.com","name":"Stoneridge Digital"},"about":{"@id":"https://stoneridgedigital.com/#organization"}}</script>
@@ -90,50 +90,166 @@ img { max-width: 100%; }
 <main id="main">
 <div class="levels wrap">
   <header class="levels-intro">
-    <h1 class="h-xl">Service levels</h1>
-    <p class="lead">Choose how much of your marketing you want our team to handle, from keeping your website current to managing campaigns, local listings and follow-up together.</p>
+    <h1>Compare <em>service levels.</em></h1>
+    <p>Find the right fit for your business, from a managed website to a full marketing team.</p>
   </header>
-
-  <article class="platinum-level" id="platinum" aria-labelledby="platinum-title">
-    <div class="platinum-intro">
-      <p class="level-label">Top package</p>
-      <h2 id="platinum-title">Platinum</h2>
-      <p>For businesses that want one team to manage their website, local reputation, content, advertising and marketing systems.</p>
-      <a class="btn platinum-button" href="book.html?level=platinum#bookForm">Choose Platinum <span aria-hidden="true">→</span></a>
+  <div class="comparison">
+    <div class="comparison-tools">
+      <p class="key"><span class="yes" aria-hidden="true">✓</span> Included <span class="level-dash" aria-hidden="true">—</span> Not included</p>
+      <label class="differences"><input type="checkbox" id="differences"> Show differences only</label>
     </div>
-    <div class="platinum-details">
-      <h3>Everything in Gold, plus</h3>
-      <dl>
-        <div><dt>Local search &amp; reviews</dt><dd>Google Business Profile and Apple Maps optimization, plus Yelp posting and review visibility support.</dd></div>
-        <div><dt>Content &amp; brand</dt><dd>Eight blogs per month, or one blog plus an email newsletter. Competitor analysis and brand development support help shape what you publish.</dd></div>
-        <div><dt>Systems &amp; support</dt><dd>Marketing automation setup, custom integrations and ongoing website optimization. Weekly strategy calls and 24/7 priority support.</dd></div>
-      </dl>
-    </div>
-  </article>
-
-  <section class="other-levels" aria-labelledby="other-levels-title">
-    <h2 class="h-md" id="other-levels-title">Compare the other levels</h2>
-    <div class="level-grid">
-      <article class="level-card">
-        <h3>Bronze</h3><p class="level-focus">Website essentials</p>
-        <p>For a business that needs a mobile-friendly website and someone to keep it current.</p>
-        <ul><li>AWS website hosting and unlimited website edits</li><li>Mobile-responsive design and local SEO setup</li><li>Google Analytics setup and email support</li></ul>
-        <a href="book.html?level=bronze#bookForm">Choose Bronze <span aria-hidden="true">→</span></a>
-      </article>
-      <article class="level-card">
-        <h3>Silver</h3><p class="level-focus">Local listings &amp; reporting</p>
-        <p>For a business that wants help maintaining its listings and understanding how people use its website.</p>
-        <ul><li>Everything in Bronze</li><li>Local business listing support</li><li>Google Analytics reporting</li><li>Monthly strategy call and priority email support</li></ul>
-        <a href="book.html?level=silver#bookForm">Choose Silver <span aria-hidden="true">→</span></a>
-      </article>
-      <article class="level-card">
-        <h3>Gold</h3><p class="level-focus">Content &amp; growth marketing</p>
-        <p>For a business ready to add paid campaigns and see which ones generate inquiries.</p>
-        <ul><li>Everything in Silver</li><li>Four blogs per month, or one blog plus an email newsletter</li><li>Pay-per-click ad management, advanced local SEO, website maintenance and conversion reporting</li><li>Biweekly strategy calls and phone and email support</li></ul>
-        <a href="book.html?level=gold#bookForm">Choose Gold <span aria-hidden="true">→</span></a>
-      </article>
-    </div>
-  </section>
+    <table class="levels-table" role="table">
+      <caption class="level-sr">Compare Bronze, Silver, Gold and Platinum services</caption>
+      <colgroup><col class="feature-width"><col span="4"></colgroup>
+      <thead role="rowgroup">
+        <tr role="row">
+          <th scope="col" role="columnheader" class="feature-heading">Services</th>
+          <th scope="col" role="columnheader" class="level-heading plan-bronze" id="bronze">
+            <span class="plan-name">Bronze</span>
+            <span class="plan-focus">Website essentials</span>
+            <a class="plan-link" href="book.html?level=bronze#bookForm" aria-label="Choose Bronze">Choose <span aria-hidden="true">→</span></a>
+          </th>
+          <th scope="col" role="columnheader" class="level-heading plan-silver" id="silver">
+            <span class="plan-name">Silver</span>
+            <span class="plan-focus">Listings & reporting</span>
+            <a class="plan-link" href="book.html?level=silver#bookForm" aria-label="Choose Silver">Choose <span aria-hidden="true">→</span></a>
+          </th>
+          <th scope="col" role="columnheader" class="level-heading plan-gold" id="gold">
+            <span class="plan-name">Gold</span>
+            <span class="plan-focus">Content & advertising</span>
+            <a class="plan-link" href="book.html?level=gold#bookForm" aria-label="Choose Gold">Choose <span aria-hidden="true">→</span></a>
+          </th>
+          <th scope="col" role="columnheader" class="level-heading plan-platinum" id="platinum">
+            <span class="plan-name">Platinum</span>
+            <span class="plan-focus">Top package</span>
+            <a class="plan-link" href="book.html?level=platinum#bookForm" aria-label="Choose Platinum">Choose <span aria-hidden="true">→</span></a>
+          </th>
+        </tr>
+      </thead>
+      <tbody role="rowgroup">
+        <tr class="group-row" role="row"><th colspan="5" scope="rowgroup" role="rowheader">Website &amp; search</th></tr>
+        <tr class="service-row shared-row" role="row">
+          <th scope="row" role="rowheader">AWS website hosting</th>
+          <td role="cell"><span class="yes" aria-hidden="true">✓</span><span class="level-sr">Included</span></td>
+          <td role="cell"><span class="yes" aria-hidden="true">✓</span><span class="level-sr">Included</span></td>
+          <td role="cell"><span class="yes" aria-hidden="true">✓</span><span class="level-sr">Included</span></td>
+          <td role="cell"><span class="yes" aria-hidden="true">✓</span><span class="level-sr">Included</span></td>
+        </tr>
+        <tr class="service-row shared-row" role="row">
+          <th scope="row" role="rowheader">Mobile-responsive website design</th>
+          <td role="cell"><span class="yes" aria-hidden="true">✓</span><span class="level-sr">Included</span></td>
+          <td role="cell"><span class="yes" aria-hidden="true">✓</span><span class="level-sr">Included</span></td>
+          <td role="cell"><span class="yes" aria-hidden="true">✓</span><span class="level-sr">Included</span></td>
+          <td role="cell"><span class="yes" aria-hidden="true">✓</span><span class="level-sr">Included</span></td>
+        </tr>
+        <tr class="service-row shared-row" role="row">
+          <th scope="row" role="rowheader">Unlimited website edits</th>
+          <td role="cell"><span class="yes" aria-hidden="true">✓</span><span class="level-sr">Included</span></td>
+          <td role="cell"><span class="yes" aria-hidden="true">✓</span><span class="level-sr">Included</span></td>
+          <td role="cell"><span class="yes" aria-hidden="true">✓</span><span class="level-sr">Included</span></td>
+          <td role="cell"><span class="yes" aria-hidden="true">✓</span><span class="level-sr">Included</span></td>
+        </tr>
+        <tr class="service-row" role="row">
+          <th scope="row" role="rowheader">Search optimization</th>
+          <td role="cell">Local SEO setup</td>
+          <td role="cell">Local SEO setup</td>
+          <td role="cell">Advanced local SEO</td>
+          <td role="cell">Compre&shy;hensive local SEO</td>
+        </tr>
+        <tr class="service-row" role="row">
+          <th scope="row" role="rowheader">Google Analytics</th>
+          <td role="cell">Setup</td>
+          <td role="cell">Reporting</td>
+          <td role="cell">Reporting</td>
+          <td role="cell">Reporting</td>
+        </tr>
+        <tr class="service-row" role="row">
+          <th scope="row" role="rowheader">Local business listing support</th>
+          <td role="cell"><span class="level-dash" aria-hidden="true">—</span><span class="level-sr">Not included</span></td>
+          <td role="cell"><span class="yes" aria-hidden="true">✓</span><span class="level-sr">Included</span></td>
+          <td role="cell"><span class="yes" aria-hidden="true">✓</span><span class="level-sr">Included</span></td>
+          <td role="cell"><span class="yes" aria-hidden="true">✓</span><span class="level-sr">Included</span></td>
+        </tr>
+        <tr class="service-row" role="row">
+          <th scope="row" role="rowheader">Google Business Profile and Apple Maps optimization</th>
+          <td role="cell"><span class="level-dash" aria-hidden="true">—</span><span class="level-sr">Not included</span></td>
+          <td role="cell"><span class="level-dash" aria-hidden="true">—</span><span class="level-sr">Not included</span></td>
+          <td role="cell"><span class="level-dash" aria-hidden="true">—</span><span class="level-sr">Not included</span></td>
+          <td role="cell"><span class="yes" aria-hidden="true">✓</span><span class="level-sr">Included</span></td>
+        </tr>
+        <tr class="service-row" role="row">
+          <th scope="row" role="rowheader">Yelp posting and review visibility support</th>
+          <td role="cell"><span class="level-dash" aria-hidden="true">—</span><span class="level-sr">Not included</span></td>
+          <td role="cell"><span class="level-dash" aria-hidden="true">—</span><span class="level-sr">Not included</span></td>
+          <td role="cell"><span class="level-dash" aria-hidden="true">—</span><span class="level-sr">Not included</span></td>
+          <td role="cell"><span class="yes" aria-hidden="true">✓</span><span class="level-sr">Included</span></td>
+        </tr>
+        <tr class="service-row" role="row">
+          <th scope="row" role="rowheader">Ongoing website maintenance</th>
+          <td role="cell"><span class="level-dash" aria-hidden="true">—</span><span class="level-sr">Not included</span></td>
+          <td role="cell"><span class="level-dash" aria-hidden="true">—</span><span class="level-sr">Not included</span></td>
+          <td role="cell">Maintenance</td>
+          <td role="cell">Maintenance &amp; optimization</td>
+        </tr>
+      </tbody>
+      <tbody role="rowgroup">
+        <tr class="group-row" role="row"><th colspan="5" scope="rowgroup" role="rowheader">Content &amp; campaigns</th></tr>
+        <tr class="service-row" role="row">
+          <th scope="row" role="rowheader">Monthly blog articles</th>
+          <td role="cell"><span class="level-dash" aria-hidden="true">—</span><span class="level-sr">Not included</span></td>
+          <td role="cell"><span class="level-dash" aria-hidden="true">—</span><span class="level-sr">Not included</span></td>
+          <td role="cell">4 blogs</td>
+          <td role="cell">8 blogs</td>
+        </tr>
+        <tr class="service-row" role="row">
+          <th scope="row" role="rowheader">Pay-per-click ad management</th>
+          <td role="cell"><span class="level-dash" aria-hidden="true">—</span><span class="level-sr">Not included</span></td>
+          <td role="cell"><span class="level-dash" aria-hidden="true">—</span><span class="level-sr">Not included</span></td>
+          <td role="cell"><span class="yes" aria-hidden="true">✓</span><span class="level-sr">Included</span></td>
+          <td role="cell"><span class="yes" aria-hidden="true">✓</span><span class="level-sr">Included</span></td>
+        </tr>
+        <tr class="service-row" role="row">
+          <th scope="row" role="rowheader">Conversion tracking and reporting</th>
+          <td role="cell"><span class="level-dash" aria-hidden="true">—</span><span class="level-sr">Not included</span></td>
+          <td role="cell"><span class="level-dash" aria-hidden="true">—</span><span class="level-sr">Not included</span></td>
+          <td role="cell"><span class="yes" aria-hidden="true">✓</span><span class="level-sr">Included</span></td>
+          <td role="cell"><span class="yes" aria-hidden="true">✓</span><span class="level-sr">Included</span></td>
+        </tr>
+        <tr class="service-row" role="row">
+          <th scope="row" role="rowheader">Competitor analysis and brand development</th>
+          <td role="cell"><span class="level-dash" aria-hidden="true">—</span><span class="level-sr">Not included</span></td>
+          <td role="cell"><span class="level-dash" aria-hidden="true">—</span><span class="level-sr">Not included</span></td>
+          <td role="cell"><span class="level-dash" aria-hidden="true">—</span><span class="level-sr">Not included</span></td>
+          <td role="cell"><span class="yes" aria-hidden="true">✓</span><span class="level-sr">Included</span></td>
+        </tr>
+      </tbody>
+      <tbody role="rowgroup">
+        <tr class="group-row" role="row"><th colspan="5" scope="rowgroup" role="rowheader">Automation &amp; support</th></tr>
+        <tr class="service-row" role="row">
+          <th scope="row" role="rowheader">Marketing automation and custom integrations</th>
+          <td role="cell"><span class="level-dash" aria-hidden="true">—</span><span class="level-sr">Not included</span></td>
+          <td role="cell"><span class="level-dash" aria-hidden="true">—</span><span class="level-sr">Not included</span></td>
+          <td role="cell"><span class="level-dash" aria-hidden="true">—</span><span class="level-sr">Not included</span></td>
+          <td role="cell"><span class="yes" aria-hidden="true">✓</span><span class="level-sr">Included</span></td>
+        </tr>
+        <tr class="service-row" role="row">
+          <th scope="row" role="rowheader">Strategy calls</th>
+          <td role="cell"><span class="level-dash" aria-hidden="true">—</span><span class="level-sr">Not included</span></td>
+          <td role="cell">Monthly</td>
+          <td role="cell">Biweekly</td>
+          <td role="cell">Weekly</td>
+        </tr>
+        <tr class="service-row" role="row">
+          <th scope="row" role="rowheader">Client support</th>
+          <td role="cell">Email</td>
+          <td role="cell">Priority email</td>
+          <td role="cell">Phone + email</td>
+          <td role="cell">24/7 priority</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="level-note">With Gold or Platinum, you can choose one blog and one email newsletter in place of the monthly blog allotment.</p>
+  </div>
 </div>
 
 </main>
@@ -162,6 +278,6 @@ img { max-width: 100%; }
     </div>
   </div>
 </footer>
-<script defer src="assets/app.min.js?v=1796311312955"></script>
+<script defer src="assets/app.min.js?v=1796312205007"></script>
 </body>
 </html>
