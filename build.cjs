@@ -23,8 +23,8 @@ const SVCLINKS = [
   ["websites", "Website Design", "Custom sites that convert"],
   ["seo", "SEO", "Local &amp; advanced search"],
   ["aeo", "AEO", "Get found in AI answers"],
-  ["advertising", "Advertising", "Meta, Google &amp; AI ads"],
-  ["social-content", "Social &amp; Content", "Filmed, edited, posted"],
+  ["advertising", "Advertising", "Google &amp; AI ads"],
+  ["content-email", "Blogs &amp; Email", "Articles and newsletters"],
   ["automation", "Automation &amp; AI", "Reviews, booking, systems"],
 ];
 
@@ -68,7 +68,7 @@ const topo = (op = 0.4) => `<svg class="topo" viewBox="0 0 1440 400" preserveAsp
 
 const phMtns = () => `<div class="ph-mtns" aria-hidden="true" data-parallax="0.06"><svg viewBox="0 0 1440 300" preserveAspectRatio="xMidYMax slice"><path d="M0 300 L0 200 L260 120 L520 185 L780 110 L1040 180 L1300 120 L1440 165 L1440 300 Z" fill="#8ba07f" opacity="0.5"/><path d="M0 300 L0 235 L300 165 L560 220 L820 155 L1080 215 L1340 160 L1440 205 L1440 300 Z" fill="#2f4a37"/></svg></div>`;
 
-const footer = (links = SVCLINKS, tagline = "Your one stop for marketing strategies. Custom websites, SEO, paid ads &amp; social — one partner for your local growth.") => `<footer class="footer on-dark">
+const footer = (links = SVCLINKS, tagline = "Your one stop for marketing strategies. Custom websites, SEO, paid ads &amp; email — one partner for your local growth.") => `<footer class="footer on-dark">
   ${topo(0.4).replace('viewBox="0 0 1440 400"', 'viewBox="0 0 1440 300"')}
   <div class="wrap">
     <div class="footer-top">
@@ -122,7 +122,7 @@ const OGIMG = `${DOMAIN}/assets/og-image.png`;
 const V = Date.now(); // cache-bust CSS/JS on every build
 const jsonld = (obj) => `<script type="application/ld+json">${JSON.stringify(obj)}</script>`;
 const baseSchema = [
-  { "@context": "https://schema.org", "@type": "Organization", "@id": `${DOMAIN}/#organization`, name: "Stoneridge Digital", url: DOMAIN, telephone: "+1-972-313-5141", email: "admin@stoneridgedigital.com", image: `${DOMAIN}/assets/og-image.png`, logo: { "@type": "ImageObject", url: `${DOMAIN}/assets/mark.png`, width: 625, height: 454 }, description: "Full-service marketing agency for local businesses — custom websites, SEO, paid ads, social media and automation.", areaServed: "United States" },
+  { "@context": "https://schema.org", "@type": "Organization", "@id": `${DOMAIN}/#organization`, name: "Stoneridge Digital", url: DOMAIN, telephone: "+1-972-313-5141", email: "admin@stoneridgedigital.com", image: `${DOMAIN}/assets/og-image.png`, logo: { "@type": "ImageObject", url: `${DOMAIN}/assets/mark.png`, width: 625, height: 454 }, description: "Full-service marketing agency for local businesses — custom websites, SEO, paid ads, email content and automation.", areaServed: "United States" },
   { "@context": "https://schema.org", "@type": "WebSite", name: "Stoneridge Digital", url: DOMAIN },
 ];
 const layout = ({ title, desc, content, noindex = false, path = "index.html", ogType = "website", schema = [], stylesheet, links, tagline }) => {
@@ -182,7 +182,7 @@ const svcIcon = {
   seo: `<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>`,
   aeo: `<path d="M12 3l1.7 4.6L18.5 9l-4.8 1.4L12 15l-1.7-4.6L5.5 9l4.8-1.4z"/><path d="M18.5 14l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/>`,
   advertising: `<path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/>`,
-  "social-content": `<rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="12" cy="12" r="3.5"/><circle cx="17" cy="7" r="1"/>`,
+  "content-email": `<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/>`,
   automation: `<path d="M12 3a5 5 0 015 5c0 3-2 4-2 7H9c0-3-2-4-2-7a5 5 0 015-5z"/><path d="M9 20h6M10 22h4"/>`,
 };
 const genIcon = (paths) => `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">${paths}</svg>`;
@@ -218,7 +218,7 @@ const SERVICES = {
       ["Rank tracking & reporting", "Transparent monthly reporting on where you stand."],
     ],
     approach: ["We focus on the searches that actually bring you customers.", "SEO compounds — we build a foundation that keeps working over time.", "You'll always know what we're doing and why."],
-    related: ["websites", "aeo", "social-content"],
+    related: ["websites", "aeo", "content-email"],
   },
   aeo: {
     label: "Answer Engine Optimization", eyebrow: "Answer Engine Optimization (AEO)",
@@ -237,35 +237,32 @@ const SERVICES = {
     related: ["seo", "websites", "automation"],
   },
   advertising: {
-    label: "Meta, Google &amp; AI Ads", eyebrow: "Advertising & paid media",
-    meta: "Paid media management for Google, Meta, and emerging ad platforms, with clear targeting, landing pages, measurement, and ongoing refinement.",
-    title: "Smart ads across<br>every platform.",
-    lead: "Managed, optimized advertising across Meta, Google, and new AI-driven ad platforms — with premium targeting and retargeting, all handled for you.",
+    label: "Google &amp; AI Ads", eyebrow: "Advertising & paid media",
+    meta: "Paid media management for Google and emerging ad platforms, with clear targeting, landing pages, measurement, and ongoing refinement.",
+    title: "Search campaigns built<br>around your services.",
+    lead: "We manage Google and AI-driven ad campaigns, match your ads to relevant landing pages, and measure the inquiries they generate.",
     includes: [
-      ["Google Ads", "Search, Maps, YouTube &amp; Display campaigns built and optimized to bring in booked jobs."],
-      ["Meta Ads", "Facebook &amp; Instagram campaigns that put you in front of the right local audience."],
+      ["Google Ads", "Search, Maps and Display campaigns built around the services you offer."],
+      ["Landing pages", "Connect each campaign to a page that explains the offer and makes it easy to inquire."],
       ["AI-driven ads", "Emerging AI ad platforms and tools that find and target buyers automatically — we keep you on the cutting edge."],
       ["Smart targeting &amp; retargeting", "Reach the right people, then stay in front of site visitors and past ad-viewers."],
       ["Creative &amp; copy", "Ad creative and messaging that fits your brand."],
       ["Budget &amp; reporting", "Spend managed toward what works, with clear monthly reporting on every dollar."],
     ],
-    approach: ["We test, learn, and shift budget toward what performs across Meta, Google and AI platforms.", "Ads work best paired with a site built to convert — we handle both.", "No mystery spend: you see where the money goes."],
+    approach: ["We use campaign results to guide changes to keywords, creative and budget.", "Ads work best paired with a site built to convert — we handle both.", "No mystery spend: you see where the money goes."],
     related: ["websites", "seo", "aeo"],
   },
-  "social-content": {
-    label: "Social Media & Content", eyebrow: "Social media & content",
-    meta: "Social media and content support for local businesses, from planning and production to publishing, blogs, and email campaigns.",
-    title: "Real content —<br>filmed, edited, posted.",
-    lead: "We come to you, capture real content, and run your social accounts — plus blogs and email that keep your audience engaged.",
+  "content-email": {
+    label: "Blogs &amp; Email", eyebrow: "Content marketing",
+    meta: "Blog writing and email newsletters for local businesses. Help customers understand your services and choose their next step.",
+    title: "Answer their questions.<br>Stay in touch.",
+    lead: "Give customers a useful read before they book. We write blog articles for your website and newsletters for people who have asked to hear from you.",
     includes: [
-      ["In-office filming", "We come to you to capture authentic footage each month."],
-      ["Edited videos", "Scroll-stopping edits ready for every platform."],
-      ["Posts across platforms", "Instagram, Facebook, TikTok & LinkedIn — managed for you."],
-      ["Blogs & articles", "SEO-friendly writing that sounds like you."],
-      ["Email marketing", "Newsletters and automations that keep you top of mind."],
-      ["Community management", "We run the accounts so you can run the business."],
+      ["Blog articles", "Explain your services and answer the questions customers bring to your team."],
+      ["Email newsletters", "Share useful advice and business updates with your subscribers."],
+      ["Editorial planning", "Choose topics that fit your business, your audience and the services you want to grow."],
     ],
-    approach: ["Content that looks like you — because it is you.", "Consistency beats intensity; we keep you showing up.", "Everything ties back to your bigger marketing picture."],
+    approach: ["Start with questions your customers ask before making a decision.", "Write in the voice your customers recognize.", "Give interested readers a clear path to the relevant service or inquiry form."],
     related: ["websites", "seo", "automation"],
   },
   automation: {
@@ -282,7 +279,7 @@ const SERVICES = {
       ["Monthly reporting", "The numbers that matter, summarized every month."],
     ],
     approach: ["We plug the leaks so opportunities don't slip away.", "Automation frees your team to focus on the work that matters.", "Everything is set up, monitored, and maintained by us."],
-    related: ["websites", "seo", "social-content"],
+    related: ["websites", "seo", "content-email"],
   },
 };
 
@@ -327,7 +324,6 @@ pages.push({
     title: "Marketing Service Levels | Stoneridge Digital",
     desc: "Compare Bronze, Silver, Gold and Platinum marketing packages, from website essentials to full-service local marketing.",
     stylesheet: "assets/service-levels.css?v=5",
-    links: SVCLINKS.filter(([slug]) => slug !== "social-content"),
     tagline: "Website design, search marketing and automation for local businesses.",
     content: fs.readFileSync(path.join(OUT, "templates/service-levels.html"), "utf8"),
   }),
@@ -339,7 +335,7 @@ pages.push({
   html: layout({
     path: "services.html",
     title: "Services — Stoneridge Digital",
-    desc: "Websites, SEO, advertising, social & content, and automation — one partner for your entire marketing.",
+    desc: "Websites, SEO, advertising, blogs, email and automation — one partner for your entire marketing.",
     content: `${pageHero({ center: true, eyebrow: "What we do", title: "One partner for<br>your whole funnel.", lead: "From the first click to the booked call, we own the entire journey — and report on every step. Pick a focus, or let us run it all." })}
 <section><div class="wrap">
   <div class="inc-grid">
@@ -373,7 +369,7 @@ pages.push({
   <div class="rows" style="max-width:820px;margin:0 auto;">
     <div class="rowi reveal"><span class="rn">01</span><div><h3>Straight talk</h3><p>No jargon, no smoke. We tell you what we'd do and why — and set realistic expectations on every call.</p></div></div>
     <div class="rowi reveal"><span class="rn">02</span><div><h3>Custom, always</h3><p>Never a template. Everything is built for your business and your market.</p></div></div>
-    <div class="rowi reveal"><span class="rn">03</span><div><h3>One partner</h3><p>Website, SEO, ads, social, automation — handled by one team that owns the outcome.</p></div></div>
+    <div class="rowi reveal"><span class="rn">03</span><div><h3>One partner</h3><p>Website, SEO, ads, email, automation — handled by one team that owns the outcome.</p></div></div>
     <div class="rowi reveal"><span class="rn">04</span><div><h3>Earn your trust</h3><p>We'd rather win your business with good work and honest advice than with sales pressure. If we're not the right fit, we'll say so.</p></div></div>
   </div>
 </div></section>
@@ -386,8 +382,8 @@ const workCaps = [
   ["websites", `<rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 8h18M7 15h6"/>`, "Custom Websites", "Fast, custom-built sites engineered to convert visitors into booked business — never a template."],
   ["seo", `<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>`, "Local SEO", "On-page, technical &amp; local citations so you show up when nearby customers are searching."],
   ["aeo", `<path d="M12 3l1.7 4.6L18.5 9l-4.8 1.4L12 15l-1.7-4.6L5.5 9l4.8-1.4z"/><path d="M18.5 14l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/>`, "Answer Engine Optimization", "Get surfaced when customers ask ChatGPT, Gemini &amp; Google's AI for a recommendation."],
-  ["advertising", `<path d="M3 3v18h18"/><rect x="7" y="11" width="3" height="7"/><rect x="12" y="7" width="3" height="11"/><rect x="17" y="13" width="3" height="5"/>`, "Meta, Google &amp; AI Ads", "Facebook, Instagram, Google &amp; AI-driven ad campaigns, managed and optimized toward booked jobs."],
-  [`social-content`, `<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/>`, "Social &amp; Content", "Real content — filmed, edited &amp; posted across the platforms your customers actually use."],
+  ["advertising", `<path d="M3 3v18h18"/><rect x="7" y="11" width="3" height="7"/><rect x="12" y="7" width="3" height="11"/><rect x="17" y="13" width="3" height="5"/>`, "Google &amp; AI Ads", "Search and display campaigns with relevant landing pages and conversion tracking."],
+  [`content-email`, `<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/>`, "Blogs &amp; Email", "Blog articles and email newsletters that answer customer questions and explain your services."],
   ["automation", `<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>`, "Automation &amp; AI", "Missed-call text-back, review requests &amp; after-hours booking so no lead ever slips away."],
   ["automation", `<path d="M3 3v18h18"/><path d="M7 14l3-3 3 2 5-6"/>`, "Analytics &amp; Reporting", "Live dashboards and clear monthly reports — you always know exactly what's working."],
 ];
@@ -396,7 +392,7 @@ pages.push({
   html: layout({
     path: "work.html",
     title: "What We Do — Stoneridge Digital",
-    desc: "Everything Stoneridge Digital handles for local businesses — custom websites, local SEO, paid ads, social, automation and reporting, all under one roof.",
+    desc: "Everything Stoneridge Digital handles for local businesses — custom websites, local SEO, paid ads, email, automation and reporting, all under one roof.",
     content: `${pageHero({ center: true, eyebrow: "What we do", title: "The work behind<br>a booked calendar.", lead: "We're a full-service growth partner for local businesses. Here's everything we handle so you don't have to juggle five different vendors." })}
 <section><div class="wrap">
   <div class="sec-head center reveal"><p class="eyebrow">Capabilities</p><h2 class="h-lg">Everything under one roof.</h2></div>
@@ -409,7 +405,7 @@ pages.push({
   <div class="rows" style="max-width:860px;margin:0 auto;">
     <div class="rowi reveal" data-anim="left"><span class="rn">01</span><div><h3>Discover</h3><p>We dig into your market, competitors and current presence to find the clearest path forward — and set realistic expectations together.</p></div></div>
     <div class="rowi reveal" data-anim="left"><span class="rn">02</span><div><h3>Build</h3><p>Your custom site, SEO foundation and tracking go live — engineered to convert and measure from day one.</p></div></div>
-    <div class="rowi reveal" data-anim="left"><span class="rn">03</span><div><h3>Amplify</h3><p>Ads, social and content start bringing qualified local traffic to your door, all managed for you.</p></div></div>
+    <div class="rowi reveal" data-anim="left"><span class="rn">03</span><div><h3>Amplify</h3><p>We connect ads, articles and email to the services you want customers to find.</p></div></div>
     <div class="rowi reveal" data-anim="left"><span class="rn">04</span><div><h3>Refine</h3><p>We double down on what's working and report clearly every month. Steady, deliberate progress.</p></div></div>
   </div>
 </div></section>
@@ -428,7 +424,7 @@ pages.push({
 <section><div class="wrap"><div class="rows" style="max-width:860px;margin:0 auto;">
   <div class="rowi reveal" data-anim="left"><span class="rn">01</span><div><h3>Discover</h3><p>We dig into your market, competitors, and current presence to find the clearest path forward — and set realistic expectations together.</p></div></div>
   <div class="rowi reveal" data-anim="left"><span class="rn">02</span><div><h3>Build</h3><p>Your custom site, SEO foundation, and tracking go live — engineered to convert and measure from day one.</p></div></div>
-  <div class="rowi reveal" data-anim="left"><span class="rn">03</span><div><h3>Amplify</h3><p>Ads, social, and content start bringing qualified local traffic to your door, all managed for you.</p></div></div>
+  <div class="rowi reveal" data-anim="left"><span class="rn">03</span><div><h3>Amplify</h3><p>We connect ads, articles and email to the services you want customers to find.</p></div></div>
   <div class="rowi reveal" data-anim="left"><span class="rn">04</span><div><h3>Refine</h3><p>We double down on what's working and report clearly every month. Steady, deliberate progress.</p></div></div>
 </div></div></section>
 ${ctaBand()}`,
@@ -483,7 +479,7 @@ pages.push({
     <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
     <div class="form-row"><div class="field"><label>Name</label><input name="name" required placeholder="Jane Smith"></div><div class="field"><label>Business</label><input name="business" placeholder="Smith Family Dental"></div></div>
     <div class="form-row"><div class="field"><label>Email</label><input type="email" name="email" required placeholder="you@business.com"></div><div class="field"><label>Phone <span style="color:var(--sage-soft);font-weight:400;">(optional)</span></label><input name="phone" placeholder="(555) 123-4567"></div></div>
-    <div class="field"><label>What are you interested in?</label><select name="interest"><option>Not sure yet — help me choose</option><option>Website design &amp; development</option><option>SEO</option><option>Advertising</option><option>Social &amp; content</option><option>Automation &amp; AI</option><option>Full-service</option></select></div>
+    <div class="field"><label>What are you interested in?</label><select name="interest"><option>Not sure yet — help me choose</option><option>Website design &amp; development</option><option>SEO</option><option>Advertising</option><option>Blogs &amp; email</option><option>Automation &amp; AI</option><option>Full-service</option></select></div>
     <div class="field"><label>Anything you'd like us to know? <span style="color:var(--sage-soft);font-weight:400;">(optional)</span></label><textarea name="message" placeholder="We'd love more of the right customers from our local area..."></textarea></div>
     <button type="submit" class="btn btn-primary btn-lg" style="width:100%;justify-content:center;" data-hover id="contactSubmit">Send it →</button>
     <p class="form-privacy"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg> No spam, ever — a real person replies within one business day.</p>
@@ -616,7 +612,7 @@ const ARTICLES = [
 <h2>Batch, don't scramble</h2>
 <p>Trying to create content daily is exhausting and it shows. Instead, set aside one focused session to capture a month's worth at once. One good filming day beats thirty rushed ones.</p>
 <h2>Capture once, use everywhere</h2>
-<p>A single piece of footage can become a reel, a few photos, a blog snippet, and an email. Think in terms of raw material you can repurpose, not one-off posts. A structured <a href="social-content.html">social and content workflow</a> makes that reuse much easier.</p>
+<p>A single piece of footage can become a reel, a few photos, a blog snippet, and an email. Think in terms of raw material you can repurpose, not one-off posts. Our <a href="content-email.html">blog and email service</a> can help with the written pieces.</p>
 <ul><li>Film a short "how it works" clip → reel + website video.</li><li>Answer a common customer question → post + FAQ + email.</li><li>Show behind the scenes → story + a human touch on your site.</li></ul>
 <h2>Keep a simple calendar</h2>
 <p>You don't need a complex tool. A basic plan of what goes out and when removes the daily "what do I post?" decision — which is usually what kills consistency. Add only the <a href="automation.html">automation</a> that supports the process instead of making it harder to manage.</p>
@@ -681,7 +677,7 @@ const INDUSTRY_PAGES = [
     lead: "Patients research carefully before they choose a provider. We help your practice look established, trustworthy, and easy to reach.",
     pains: [["Build trust for big decisions", "A polished, professional presence that reassures patients from the first click."], ["Stand out among specialists", "Clear positioning so the right patients understand why you're the right choice."], ["Make booking effortless", "Simple paths to call or request an appointment on every device."], ["Be found locally", "Local SEO and an optimized profile so nearby patients find you first."]],
     faqs: [["Do you work with medical practices?", "Yes — from primary care to specialty practices. Everything is tailored to your patients and market."], ["Can you keep our messaging professional?", "Absolutely. We keep the tone clean, clear, and appropriate for healthcare."], ["Do you handle our Google Business Profile?", "Yes — optimizing and maintaining it is part of our local SEO work."]],
-    related: ["websites", "seo", "social-content"] },
+    related: ["websites", "seo", "content-email"] },
   { slug: "legal-marketing", name: "Legal", icon: "M12 3v18M6 7l6-4 6 4M4 21h16", card: "Be found the moment someone needs counsel.", noun: "firms",
     eyebrow: "Legal marketing", title: "Marketing for<br>law firms.",
     lead: "When someone needs a lawyer, they search — and they choose fast. We help your firm be the one they find and trust.",
@@ -697,15 +693,15 @@ const INDUSTRY_PAGES = [
   { slug: "fitness-marketing", name: "Fitness & Wellness", icon: "M6 6l12 12M4 12h16", card: "Fill classes and memberships with real content.", noun: "studios",
     eyebrow: "Fitness marketing", title: "Marketing for fitness<br>&amp; wellness studios.",
     lead: "People join places that feel alive online. We capture your community and turn interest into sign-ups.",
-    pains: [["Fill classes & memberships", "A site and funnel built to turn interest into trials and sign-ups."], ["Show your community", "Real filmed content that captures the energy of your space."], ["Stand out from big-box gyms", "Positioning that plays to what makes your studio different."], ["Stay consistent online", "We run your social so you can run your floor."]],
-    faqs: [["Do you work with gyms and studios?", "Yes — from boutique studios to wellness centers. Everything is tailored to your members and market."], ["Do you create the content?", "Yes — we film, edit and post real content that looks like your space and your people."], ["Can you help with sign-ups?", "We build clear paths to book a trial or join, and can run ads to drive them."]],
-    related: ["social-content", "websites", "advertising"] },
+    pains: [["Fill classes & memberships", "A site and funnel built to turn interest into trials and sign-ups."], ["Show your community", "Introduce your coaches and classes through articles on your website."], ["Stand out from big-box gyms", "Positioning that plays to what makes your studio different."], ["Stay consistent online", "We write blog articles and member newsletters around your classes and coaching."]],
+    faqs: [["Do you work with gyms and studios?", "Yes — from boutique studios to wellness centers. Everything is tailored to your members and market."], ["Do you create the content?", "Yes. We write articles about your classes and newsletters for your members."], ["Can you help with sign-ups?", "We build clear paths to book a trial or join, and can run ads to drive them."]],
+    related: ["content-email", "websites", "advertising"] },
   { slug: "medspa-marketing", name: "Med Spa & Aesthetics", icon: "M12 2l2.5 5 5.5.8-4 3.9.9 5.5L12 20l-4.9 2.6.9-5.5-4-3.9 5.5-.8z", card: "Marketing as polished as your results.", noun: "med spas",
     eyebrow: "Med spa marketing", title: "Marketing for med spas<br>&amp; aesthetics.",
     lead: "Your marketing should look as refined as your work. We build a brand and presence that attracts the right clientele.",
     pains: [["A brand that's as refined as you", "Elevated design and content that match the quality of your treatments."], ["Showcase treatments tastefully", "Content that highlights your services with polish, not hype."], ["Attract the right clients", "Targeting and positioning aimed at the clientele you want."], ["Book more consultations", "Clear, low-friction paths to book a consult."]],
-    faqs: [["Do you work with med spas?", "Yes — med spas and aesthetics practices. Everything is tailored to your treatments and clientele."], ["Can you make it look premium?", "Yes — elevated, on-brand design is central to how we work with aesthetics clients."], ["Do you run the social content?", "We film, edit and manage social so your feed stays as polished as your space."]],
-    related: ["websites", "social-content", "advertising"] },
+    faqs: [["Do you work with med spas?", "Yes — med spas and aesthetics practices. Everything is tailored to your treatments and clientele."], ["Can you make it look premium?", "Yes — elevated, on-brand design is central to how we work with aesthetics clients."], ["Can you help explain our treatments?", "We write blog articles and newsletters about your services using the terminology your practice approves."]],
+    related: ["websites", "content-email", "advertising"] },
 ];
 const industryPage = (ind) => {
   const content = `${pageHero({ crumb: `<a href="industries.html">Who We Serve</a> / ${ind.name}`, eyebrow: ind.eyebrow, title: ind.title, lead: ind.lead })}
@@ -906,7 +902,7 @@ pages.forEach(p => { fs.writeFileSync(path.join(OUT, p.file), p.html); n++; cons
 /* ---------- sitemap.xml + robots.txt ---------- */
 const indexable = [
   "index.html", "services.html", "service-levels.html", "websites.html", "seo.html", "aeo.html", "advertising.html",
-  "social-content.html", "automation.html", "about.html", "work.html", "industries.html",
+  "content-email.html", "automation.html", "about.html", "work.html", "industries.html",
   "process.html", "faq.html", "contact.html", "book.html", "seo-audit.html", "blog.html", "locations.html",
   ...INDUSTRY_PAGES.map(i => `${i.slug}.html`),
   ...ARTICLES.map(a => `${a.slug}.html`),
@@ -915,7 +911,7 @@ const indexable = [
 const LASTMOD = "2026-09-23";
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${indexable.map(u => `  <url><loc>${DOMAIN}/${u === "index.html" ? "" : u}</loc><lastmod>${u === "service-levels.html" ? "2026-12-03" : LASTMOD}</lastmod></url>`).join("\n")}
+${indexable.map(u => `  <url><loc>${DOMAIN}/${u === "index.html" ? "" : u}</loc><lastmod>${["service-levels.html", "services.html", "content-email.html", "advertising.html"].includes(u) ? "2026-12-03" : LASTMOD}</lastmod></url>`).join("\n")}
 </urlset>
 `;
 fs.writeFileSync(path.join(OUT, "sitemap.xml"), sitemap);
