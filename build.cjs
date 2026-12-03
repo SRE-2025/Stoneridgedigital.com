@@ -32,15 +32,16 @@ const brand = (href = "/") => `<a href="${href}" class="brand">
   <img class="mark-img" src="assets/mark.png" alt="" width="625" height="454">
   <span class="word"><span class="a">STONERIDGE</span><span class="b">DIGITAL</span></span></a>`;
 
-const nav = () => `<nav class="nav" id="nav">
+const nav = (links = SVCLINKS) => `<nav class="nav" id="nav">
   ${brand()}
   <div class="nav-links">
     <div class="nav-dd">
       <a href="services.html" class="dd-toggle">Services ${chev}</a>
       <div class="dd-menu">
-        ${SVCLINKS.map(([s, l, d]) => `<a href="${s}.html"><b>${l}</b><small>${d}</small></a>`).join("\n        ")}
+        ${links.map(([s, l, d]) => `<a href="${s}.html"><b>${l}</b><small>${d}</small></a>`).join("\n        ")}
       </div>
     </div>
+    <a href="service-levels.html">Service Levels</a>
     <a href="work.html">Work</a>
     <a href="about.html">About</a>
     <a href="seo-audit.html">Free Audit</a>
@@ -54,6 +55,7 @@ const nav = () => `<nav class="nav" id="nav">
 <div class="mobile-menu" id="mobileMenu">
   <a href="#menuBtn" class="close" id="menuClose" aria-label="Close">&times;</a>
   <a href="services.html">Services</a>
+  <a href="service-levels.html">Service Levels</a>
   <a href="work.html">Work</a>
   <a href="about.html">About</a>
   <a href="process.html">Process</a>
@@ -66,17 +68,17 @@ const topo = (op = 0.4) => `<svg class="topo" viewBox="0 0 1440 400" preserveAsp
 
 const phMtns = () => `<div class="ph-mtns" aria-hidden="true" data-parallax="0.06"><svg viewBox="0 0 1440 300" preserveAspectRatio="xMidYMax slice"><path d="M0 300 L0 200 L260 120 L520 185 L780 110 L1040 180 L1300 120 L1440 165 L1440 300 Z" fill="#8ba07f" opacity="0.5"/><path d="M0 300 L0 235 L300 165 L560 220 L820 155 L1080 215 L1340 160 L1440 205 L1440 300 Z" fill="#2f4a37"/></svg></div>`;
 
-const footer = () => `<footer class="footer on-dark">
+const footer = (links = SVCLINKS, tagline = "Your one stop for marketing strategies. Custom websites, SEO, paid ads &amp; social — one partner for your local growth.") => `<footer class="footer on-dark">
   ${topo(0.4).replace('viewBox="0 0 1440 400"', 'viewBox="0 0 1440 300"')}
   <div class="wrap">
     <div class="footer-top">
       <div>
         ${brand()}
-        <p class="lead-sm">Your one stop for marketing strategies. Custom websites, SEO, paid ads &amp; social — one partner for your local growth.</p>
+        <p class="lead-sm">${tagline}</p>
         <div class="footer-invite"><a href="join.html">◆ &nbsp;Grow with the ridge</a></div>
       </div>
       <div class="footer-cols">
-        <div class="col"><p class="footer-title">Services</p>${SVCLINKS.map(([s, l]) => `<a href="${s}.html">${l}</a>`).join("")}</div>
+        <div class="col"><p class="footer-title">Services</p>${links.map(([s, l]) => `<a href="${s}.html">${l}</a>`).join("")}</div>
         <div class="col"><p class="footer-title">Company</p><a href="about.html">About</a><a href="work.html">Work</a><a href="industries.html">Who We Serve</a><a href="locations.html">Areas We Serve</a><a href="blog.html">Insights</a><a href="process.html">Process</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a></div>
         <div class="col"><p class="footer-title">Get in touch</p><a href="book.html">Book a Call</a><a href="seo-audit.html">Free SEO Audit</a><a href="tel:9723135141">972-313-5141</a><a href="mailto:admin@stoneridgedigital.com">admin@stoneridgedigital.com</a></div>
       </div>
@@ -123,7 +125,7 @@ const baseSchema = [
   { "@context": "https://schema.org", "@type": "Organization", "@id": `${DOMAIN}/#organization`, name: "Stoneridge Digital", url: DOMAIN, telephone: "+1-972-313-5141", email: "admin@stoneridgedigital.com", image: `${DOMAIN}/assets/og-image.png`, logo: { "@type": "ImageObject", url: `${DOMAIN}/assets/mark.png`, width: 625, height: 454 }, description: "Full-service marketing agency for local businesses — custom websites, SEO, paid ads, social media and automation.", areaServed: "United States" },
   { "@context": "https://schema.org", "@type": "WebSite", name: "Stoneridge Digital", url: DOMAIN },
 ];
-const layout = ({ title, desc, content, noindex = false, path = "index.html", ogType = "website", schema = [] }) => {
+const layout = ({ title, desc, content, noindex = false, path = "index.html", ogType = "website", schema = [], stylesheet, links, tagline }) => {
   const url = `${DOMAIN}/${path === "index.html" ? "" : path}`;
   const webPageSchema = { "@context": "https://schema.org", "@type": "WebPage", "@id": `${url}#webpage`, url, name: title, description: desc, isPartOf: { "@type": "WebSite", url: DOMAIN, name: "Stoneridge Digital" }, about: { "@id": `${DOMAIN}/#organization` } };
   const breadcrumbSchema = path === "index.html" ? [] : [{ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
@@ -155,6 +157,7 @@ ${noindex ? '<meta name="robots" content="noindex,follow">\n' : `<meta name="rob
 ${FONTS}
 <style id="stoneridge-styles">${INLINE_STYLES}</style>
 ${FAVICON}
+${stylesheet ? `<link rel="stylesheet" href="${stylesheet}">` : ""}
 ${allSchema}
 <!-- ANALYTICS: paste your GA4 or Plausible snippet below to enable tracking.
      GA4:  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXX"></script>
@@ -163,11 +166,11 @@ ${allSchema}
 </head>
 <body class="sub">
 <div class="progress" id="progress"></div>
-${nav()}
+${nav(links)}
 <main id="main">
 ${content}
 </main>
-${footer()}
+${footer(links, tagline)}
 <script defer src="assets/app.min.js?v=${V}"></script>
 </body>
 </html>`;
@@ -316,6 +319,19 @@ ${ctaBand()}`;
 
 /* ---------- standalone pages ---------- */
 const pages = [];
+
+pages.push({
+  file: "service-levels.html",
+  html: layout({
+    path: "service-levels.html",
+    title: "Marketing Service Levels | Stoneridge Digital",
+    desc: "Compare Bronze, Silver, Gold and Platinum marketing packages, from website essentials to full-service local marketing.",
+    stylesheet: "assets/service-levels.css",
+    links: SVCLINKS.filter(([slug]) => slug !== "social-content"),
+    tagline: "Website design, search marketing and automation for local businesses.",
+    content: fs.readFileSync(path.join(OUT, "templates/service-levels.html"), "utf8"),
+  }),
+});
 
 // Services overview
 pages.push({
@@ -498,6 +514,24 @@ pages.push({
       <input type="hidden" name="subject" value="New call booking — Stoneridge Digital">
       <input type="hidden" name="from_name" value="Stoneridge Digital · Book a Call">
       <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
+      <div class="field">
+        <label for="serviceLevel">Service level</label>
+        <select id="serviceLevel" name="service_level">
+          <option value="">Help me choose</option>
+          <option>Bronze</option>
+          <option>Silver</option>
+          <option>Gold</option>
+          <option>Platinum</option>
+        </select>
+      </div>
+      <script>
+        {
+          const field = document.getElementById('serviceLevel');
+          const level = new URLSearchParams(location.search).get('level');
+          const match = Array.from(field.options).find(option => option.value.toLowerCase() === level);
+          if (match) field.value = match.value;
+        }
+      </script>
       <div class="field"><label>What kind of call?</label>
         <div class="pill-group" role="radiogroup" aria-label="Call type">
           <label class="pill"><input type="radio" name="call_type" value="New Client Discovery" checked><span>New Client Discovery</span></label>
@@ -871,7 +905,7 @@ pages.forEach(p => { fs.writeFileSync(path.join(OUT, p.file), p.html); n++; cons
 
 /* ---------- sitemap.xml + robots.txt ---------- */
 const indexable = [
-  "index.html", "services.html", "websites.html", "seo.html", "aeo.html", "advertising.html",
+  "index.html", "services.html", "service-levels.html", "websites.html", "seo.html", "aeo.html", "advertising.html",
   "social-content.html", "automation.html", "about.html", "work.html", "industries.html",
   "process.html", "faq.html", "contact.html", "book.html", "seo-audit.html", "blog.html", "locations.html",
   ...INDUSTRY_PAGES.map(i => `${i.slug}.html`),
@@ -881,7 +915,7 @@ const indexable = [
 const LASTMOD = "2026-09-23";
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${indexable.map(u => `  <url><loc>${DOMAIN}/${u === "index.html" ? "" : u}</loc><lastmod>${LASTMOD}</lastmod></url>`).join("\n")}
+${indexable.map(u => `  <url><loc>${DOMAIN}/${u === "index.html" ? "" : u}</loc><lastmod>${u === "service-levels.html" ? "2026-12-03" : LASTMOD}</lastmod></url>`).join("\n")}
 </urlset>
 `;
 fs.writeFileSync(path.join(OUT, "sitemap.xml"), sitemap);

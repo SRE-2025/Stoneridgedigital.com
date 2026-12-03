@@ -65,6 +65,7 @@ img { max-width: 100%; }
         <a href="automation.html"><b>Automation &amp; AI</b><small>Reviews, booking, systems</small></a>
       </div>
     </div>
+    <a href="service-levels.html">Service Levels</a>
     <a href="work.html">Work</a>
     <a href="about.html">About</a>
     <a href="seo-audit.html">Free Audit</a>
@@ -78,6 +79,7 @@ img { max-width: 100%; }
 <div class="mobile-menu" id="mobileMenu">
   <a href="#menuBtn" class="close" id="menuClose" aria-label="Close">&times;</a>
   <a href="services.html">Services</a>
+  <a href="service-levels.html">Service Levels</a>
   <a href="work.html">Work</a>
   <a href="about.html">About</a>
   <a href="process.html">Process</a>
@@ -110,6 +112,24 @@ img { max-width: 100%; }
       <input type="hidden" name="subject" value="New call booking — Stoneridge Digital">
       <input type="hidden" name="from_name" value="Stoneridge Digital · Book a Call">
       <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
+      <div class="field">
+        <label for="serviceLevel">Service level</label>
+        <select id="serviceLevel" name="service_level">
+          <option value="">Help me choose</option>
+          <option>Bronze</option>
+          <option>Silver</option>
+          <option>Gold</option>
+          <option>Platinum</option>
+        </select>
+      </div>
+      <script>
+        {
+          const field = document.getElementById('serviceLevel');
+          const level = new URLSearchParams(location.search).get('level');
+          const match = Array.from(field.options).find(option => option.value.toLowerCase() === level);
+          if (match) field.value = match.value;
+        }
+      </script>
       <div class="field"><label>What kind of call?</label>
         <div class="pill-group" role="radiogroup" aria-label="Call type">
           <label class="pill"><input type="radio" name="call_type" value="New Client Discovery" checked><span>New Client Discovery</span></label>
