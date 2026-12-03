@@ -6,17 +6,32 @@
     </div>
     <aside class="platinum-brief" aria-labelledby="platinum-brief-title">
       <h2 id="platinum-brief-title">Why choose Platinum?</h2>
-      <p>Move from biweekly to weekly strategy calls, connect your marketing tools, and get priority support around the clock.</p>
+      <p>Bring your marketing tools together with custom integrations, weekly strategy calls and 24/7 priority support.</p>
+      <a class="brief-link" href="?compare=gold-platinum&amp;differences=1#comparison">See what Platinum adds to Gold <span aria-hidden="true">→</span></a>
     </aside>
   </header>
-  <div class="comparison">
+  <div class="comparison" id="comparison">
     <div class="comparison-tools">
-      <div class="compare-views" role="group" aria-label="Packages to compare" hidden>
-        <button type="button" data-view="all" aria-pressed="true">All four levels</button>
-        <button type="button" data-view="gold-platinum" aria-pressed="false">Gold vs. Platinum</button>
-      </div>
+      <label class="compare-views" hidden>Compare
+        <select id="compare-levels">
+          <option value="all">All four levels</option>
+          <optgroup label="Compare two levels">
+            <option value="gold-platinum">Gold vs. Platinum</option>
+            <option value="silver-platinum">Silver vs. Platinum</option>
+            <option value="bronze-platinum">Bronze vs. Platinum</option>
+            <option value="silver-gold">Silver vs. Gold</option>
+            <option value="bronze-gold">Bronze vs. Gold</option>
+            <option value="bronze-silver">Bronze vs. Silver</option>
+          </optgroup>
+        </select>
+      </label>
       <label class="differences"><input type="checkbox" id="differences"> Show differences only</label>
+      <button class="copy-view" type="button" hidden>Copy comparison link</button>
     </div>
+    <div class="share-feedback" role="status" aria-live="polite"></div>
+    <label class="share-fallback" hidden>Link to this comparison
+      <input type="url" readonly>
+    </label>
     <table class="levels-table" role="table">
       <caption class="level-sr">Compare Bronze, Silver, Gold and Platinum services</caption>
       <thead role="rowgroup">
@@ -169,4 +184,4 @@
     <p class="key level-note"><span class="yes" aria-hidden="true">✓</span> Included <span class="level-dash" aria-hidden="true">—</span> Not included</p>
   </div>
 </div>
-<script defer src="assets/service-levels.js?v=1"></script>
+<script defer src="assets/service-levels.js?v=2"></script>

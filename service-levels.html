@@ -38,7 +38,7 @@ img { max-width: 100%; }
 }
 </style>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232f4a37'/%3E%3Cpath d='M6 24 L16 9 L26 24 Z' fill='%23f4eddb'/%3E%3Cpath d='M9 24 L16 13 L23 24 Z' fill='%232f4a37'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/service-levels.css?v=3">
+<link rel="stylesheet" href="assets/service-levels.css?v=4">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://stoneridgedigital.com/#organization","name":"Stoneridge Digital","url":"https://stoneridgedigital.com","telephone":"+1-972-313-5141","email":"admin@stoneridgedigital.com","image":"https://stoneridgedigital.com/assets/og-image.png","logo":{"@type":"ImageObject","url":"https://stoneridgedigital.com/assets/mark.png","width":625,"height":454},"description":"Full-service marketing agency for local businesses — custom websites, SEO, paid ads, social media and automation.","areaServed":"United States"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Stoneridge Digital","url":"https://stoneridgedigital.com"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://stoneridgedigital.com/service-levels.html#webpage","url":"https://stoneridgedigital.com/service-levels.html","name":"Marketing Service Levels | Stoneridge Digital","description":"Compare Bronze, Silver, Gold and Platinum marketing packages, from website essentials to full-service local marketing.","isPartOf":{"@type":"WebSite","url":"https://stoneridgedigital.com","name":"Stoneridge Digital"},"about":{"@id":"https://stoneridgedigital.com/#organization"}}</script>
@@ -96,17 +96,32 @@ img { max-width: 100%; }
     </div>
     <aside class="platinum-brief" aria-labelledby="platinum-brief-title">
       <h2 id="platinum-brief-title">Why choose Platinum?</h2>
-      <p>Move from biweekly to weekly strategy calls, connect your marketing tools, and get priority support around the clock.</p>
+      <p>Bring your marketing tools together with custom integrations, weekly strategy calls and 24/7 priority support.</p>
+      <a class="brief-link" href="?compare=gold-platinum&amp;differences=1#comparison">See what Platinum adds to Gold <span aria-hidden="true">→</span></a>
     </aside>
   </header>
-  <div class="comparison">
+  <div class="comparison" id="comparison">
     <div class="comparison-tools">
-      <div class="compare-views" role="group" aria-label="Packages to compare" hidden>
-        <button type="button" data-view="all" aria-pressed="true">All four levels</button>
-        <button type="button" data-view="gold-platinum" aria-pressed="false">Gold vs. Platinum</button>
-      </div>
+      <label class="compare-views" hidden>Compare
+        <select id="compare-levels">
+          <option value="all">All four levels</option>
+          <optgroup label="Compare two levels">
+            <option value="gold-platinum">Gold vs. Platinum</option>
+            <option value="silver-platinum">Silver vs. Platinum</option>
+            <option value="bronze-platinum">Bronze vs. Platinum</option>
+            <option value="silver-gold">Silver vs. Gold</option>
+            <option value="bronze-gold">Bronze vs. Gold</option>
+            <option value="bronze-silver">Bronze vs. Silver</option>
+          </optgroup>
+        </select>
+      </label>
       <label class="differences"><input type="checkbox" id="differences"> Show differences only</label>
+      <button class="copy-view" type="button" hidden>Copy comparison link</button>
     </div>
+    <div class="share-feedback" role="status" aria-live="polite"></div>
+    <label class="share-fallback" hidden>Link to this comparison
+      <input type="url" readonly>
+    </label>
     <table class="levels-table" role="table">
       <caption class="level-sr">Compare Bronze, Silver, Gold and Platinum services</caption>
       <thead role="rowgroup">
@@ -259,7 +274,7 @@ img { max-width: 100%; }
     <p class="key level-note"><span class="yes" aria-hidden="true">✓</span> Included <span class="level-dash" aria-hidden="true">—</span> Not included</p>
   </div>
 </div>
-<script defer src="assets/service-levels.js?v=1"></script>
+<script defer src="assets/service-levels.js?v=2"></script>
 
 </main>
 <footer class="footer on-dark">
@@ -287,6 +302,6 @@ img { max-width: 100%; }
     </div>
   </div>
 </footer>
-<script defer src="assets/app.min.js?v=1796312888986"></script>
+<script defer src="assets/app.min.js?v=1796314533344"></script>
 </body>
 </html>
