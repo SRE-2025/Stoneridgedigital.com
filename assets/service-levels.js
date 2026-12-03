@@ -7,12 +7,6 @@
   const fallback = comparison.querySelector(".share-fallback");
   const headings = [...comparison.querySelectorAll(".level-heading")];
   const table = comparison.querySelector("table");
-  const brief = document.querySelector(".platinum-brief");
-  const briefs = {
-    platinum: ["Why choose Platinum?", brief.querySelector("p").textContent],
-    gold: ["What Gold adds", "Manage paid search and track conversions alongside your website. Choose four monthly blog articles or one article and an email newsletter."],
-    silver: ["What Silver adds", "Keep your local business listings current, review Google Analytics reports and meet monthly to plan your next steps."]
-  };
 
   function render() {
     const pair = picker.value !== "all";
@@ -37,10 +31,6 @@
       group.hidden = rows.every(row => row.hidden);
     }
 
-    const [title, description] = briefs[visible.at(-1).id];
-    brief.querySelector("h2").textContent = title;
-    brief.querySelector("p").textContent = description;
-    brief.querySelector("a").hidden = pair;
     feedback.textContent = "";
     fallback.hidden = true;
   }
