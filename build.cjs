@@ -326,7 +326,7 @@ pages.push({
     path: "service-levels.html",
     title: "Marketing Service Levels | Stoneridge Digital",
     desc: "Compare Bronze, Silver, Gold and Platinum marketing packages, from website essentials to full-service local marketing.",
-    stylesheet: "assets/service-levels.css?v=2",
+    stylesheet: "assets/service-levels.css?v=3",
     links: SVCLINKS.filter(([slug]) => slug !== "social-content"),
     tagline: "Website design, search marketing and automation for local businesses.",
     content: fs.readFileSync(path.join(OUT, "templates/service-levels.html"), "utf8"),

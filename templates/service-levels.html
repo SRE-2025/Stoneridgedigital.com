@@ -1,19 +1,27 @@
 <div class="levels wrap">
   <header class="levels-intro">
-    <h1>Compare <em>service levels.</em></h1>
-    <p>Find the right fit for your business, from a managed website to a full marketing team.</p>
+    <div class="level-heading-copy">
+      <h1>Compare <em>service levels.</em></h1>
+      <p>Every level covers your website, hosting and edits. Compare how much help you get with content, local search and customer follow-up.</p>
+    </div>
+    <aside class="platinum-brief" aria-labelledby="platinum-brief-title">
+      <h2 id="platinum-brief-title">Why choose Platinum?</h2>
+      <p>Move from biweekly to weekly strategy calls, connect your marketing tools, and get priority support around the clock.</p>
+    </aside>
   </header>
   <div class="comparison">
     <div class="comparison-tools">
-      <p class="key"><span class="yes" aria-hidden="true">✓</span> Included <span class="level-dash" aria-hidden="true">—</span> Not included</p>
+      <div class="compare-views" role="group" aria-label="Packages to compare" hidden>
+        <button type="button" data-view="all" aria-pressed="true">All four levels</button>
+        <button type="button" data-view="gold-platinum" aria-pressed="false">Gold vs. Platinum</button>
+      </div>
       <label class="differences"><input type="checkbox" id="differences"> Show differences only</label>
     </div>
     <table class="levels-table" role="table">
       <caption class="level-sr">Compare Bronze, Silver, Gold and Platinum services</caption>
-      <colgroup><col class="feature-width"><col span="4"></colgroup>
       <thead role="rowgroup">
         <tr role="row">
-          <th scope="col" role="columnheader" class="feature-heading">Services</th>
+          <th scope="col" role="columnheader" class="feature-heading">Service</th>
           <th scope="col" role="columnheader" class="level-heading plan-bronze" id="bronze">
             <span class="plan-name">Bronze</span>
             <span class="plan-focus">Website essentials</span>
@@ -21,21 +29,76 @@
           </th>
           <th scope="col" role="columnheader" class="level-heading plan-silver" id="silver">
             <span class="plan-name">Silver</span>
-            <span class="plan-focus">Listings & reporting</span>
+            <span class="plan-focus">Listings &amp; reporting</span>
             <a class="plan-link" href="book.html?level=silver#bookForm" aria-label="Choose Silver">Choose <span aria-hidden="true">→</span></a>
           </th>
           <th scope="col" role="columnheader" class="level-heading plan-gold" id="gold">
             <span class="plan-name">Gold</span>
-            <span class="plan-focus">Content & advertising</span>
+            <span class="plan-focus">Content &amp; ads</span>
             <a class="plan-link" href="book.html?level=gold#bookForm" aria-label="Choose Gold">Choose <span aria-hidden="true">→</span></a>
           </th>
           <th scope="col" role="columnheader" class="level-heading plan-platinum" id="platinum">
             <span class="plan-name">Platinum</span>
-            <span class="plan-focus">Top package</span>
+            <span class="plan-focus">Full-service · Top level</span>
             <a class="plan-link" href="book.html?level=platinum#bookForm" aria-label="Choose Platinum">Choose <span aria-hidden="true">→</span></a>
           </th>
         </tr>
       </thead>
+      <tbody role="rowgroup">
+        <tr class="group-row" role="row"><th colspan="5" scope="rowgroup" role="rowheader">Strategy, support &amp; automation</th></tr>
+        <tr class="service-row" role="row">
+          <th scope="row" role="rowheader">Strategy calls</th>
+          <td role="cell"><span class="level-dash" aria-hidden="true">—</span><span class="level-sr">Not included</span></td>
+          <td role="cell">Monthly</td>
+          <td role="cell">Biweekly</td>
+          <td role="cell">Weekly</td>
+        </tr>
+        <tr class="service-row" role="row">
+          <th scope="row" role="rowheader">Client support</th>
+          <td role="cell">Email</td>
+          <td role="cell">Priority email</td>
+          <td role="cell">Phone + email</td>
+          <td role="cell">24/7 priority</td>
+        </tr>
+        <tr class="service-row" role="row">
+          <th scope="row" role="rowheader">Marketing automation and custom integrations</th>
+          <td role="cell"><span class="level-dash" aria-hidden="true">—</span><span class="level-sr">Not included</span></td>
+          <td role="cell"><span class="level-dash" aria-hidden="true">—</span><span class="level-sr">Not included</span></td>
+          <td role="cell"><span class="level-dash" aria-hidden="true">—</span><span class="level-sr">Not included</span></td>
+          <td role="cell"><span class="yes" aria-hidden="true">✓</span><span class="level-sr">Included</span></td>
+        </tr>
+      </tbody>
+      <tbody role="rowgroup">
+        <tr class="group-row" role="row"><th colspan="5" scope="rowgroup" role="rowheader">Content &amp; campaigns</th></tr>
+        <tr class="service-row" role="row">
+          <th scope="row" role="rowheader">Monthly blog articles <small>Or one blog + an email newsletter with Gold or Platinum</small></th>
+          <td role="cell"><span class="level-dash" aria-hidden="true">—</span><span class="level-sr">Not included</span></td>
+          <td role="cell"><span class="level-dash" aria-hidden="true">—</span><span class="level-sr">Not included</span></td>
+          <td role="cell">4 blogs</td>
+          <td role="cell">8 blogs</td>
+        </tr>
+        <tr class="service-row" role="row">
+          <th scope="row" role="rowheader">Pay-per-click ad management</th>
+          <td role="cell"><span class="level-dash" aria-hidden="true">—</span><span class="level-sr">Not included</span></td>
+          <td role="cell"><span class="level-dash" aria-hidden="true">—</span><span class="level-sr">Not included</span></td>
+          <td role="cell"><span class="yes" aria-hidden="true">✓</span><span class="level-sr">Included</span></td>
+          <td role="cell"><span class="yes" aria-hidden="true">✓</span><span class="level-sr">Included</span></td>
+        </tr>
+        <tr class="service-row" role="row">
+          <th scope="row" role="rowheader">Conversion tracking and reporting</th>
+          <td role="cell"><span class="level-dash" aria-hidden="true">—</span><span class="level-sr">Not included</span></td>
+          <td role="cell"><span class="level-dash" aria-hidden="true">—</span><span class="level-sr">Not included</span></td>
+          <td role="cell"><span class="yes" aria-hidden="true">✓</span><span class="level-sr">Included</span></td>
+          <td role="cell"><span class="yes" aria-hidden="true">✓</span><span class="level-sr">Included</span></td>
+        </tr>
+        <tr class="service-row" role="row">
+          <th scope="row" role="rowheader">Competitor analysis and brand development</th>
+          <td role="cell"><span class="level-dash" aria-hidden="true">—</span><span class="level-sr">Not included</span></td>
+          <td role="cell"><span class="level-dash" aria-hidden="true">—</span><span class="level-sr">Not included</span></td>
+          <td role="cell"><span class="level-dash" aria-hidden="true">—</span><span class="level-sr">Not included</span></td>
+          <td role="cell"><span class="yes" aria-hidden="true">✓</span><span class="level-sr">Included</span></td>
+        </tr>
+      </tbody>
       <tbody role="rowgroup">
         <tr class="group-row" role="row"><th colspan="5" scope="rowgroup" role="rowheader">Website &amp; search</th></tr>
         <tr class="service-row shared-row" role="row">
@@ -102,62 +165,8 @@
           <td role="cell">Maintenance &amp; optimization</td>
         </tr>
       </tbody>
-      <tbody role="rowgroup">
-        <tr class="group-row" role="row"><th colspan="5" scope="rowgroup" role="rowheader">Content &amp; campaigns</th></tr>
-        <tr class="service-row" role="row">
-          <th scope="row" role="rowheader">Monthly blog articles</th>
-          <td role="cell"><span class="level-dash" aria-hidden="true">—</span><span class="level-sr">Not included</span></td>
-          <td role="cell"><span class="level-dash" aria-hidden="true">—</span><span class="level-sr">Not included</span></td>
-          <td role="cell">4 blogs</td>
-          <td role="cell">8 blogs</td>
-        </tr>
-        <tr class="service-row" role="row">
-          <th scope="row" role="rowheader">Pay-per-click ad management</th>
-          <td role="cell"><span class="level-dash" aria-hidden="true">—</span><span class="level-sr">Not included</span></td>
-          <td role="cell"><span class="level-dash" aria-hidden="true">—</span><span class="level-sr">Not included</span></td>
-          <td role="cell"><span class="yes" aria-hidden="true">✓</span><span class="level-sr">Included</span></td>
-          <td role="cell"><span class="yes" aria-hidden="true">✓</span><span class="level-sr">Included</span></td>
-        </tr>
-        <tr class="service-row" role="row">
-          <th scope="row" role="rowheader">Conversion tracking and reporting</th>
-          <td role="cell"><span class="level-dash" aria-hidden="true">—</span><span class="level-sr">Not included</span></td>
-          <td role="cell"><span class="level-dash" aria-hidden="true">—</span><span class="level-sr">Not included</span></td>
-          <td role="cell"><span class="yes" aria-hidden="true">✓</span><span class="level-sr">Included</span></td>
-          <td role="cell"><span class="yes" aria-hidden="true">✓</span><span class="level-sr">Included</span></td>
-        </tr>
-        <tr class="service-row" role="row">
-          <th scope="row" role="rowheader">Competitor analysis and brand development</th>
-          <td role="cell"><span class="level-dash" aria-hidden="true">—</span><span class="level-sr">Not included</span></td>
-          <td role="cell"><span class="level-dash" aria-hidden="true">—</span><span class="level-sr">Not included</span></td>
-          <td role="cell"><span class="level-dash" aria-hidden="true">—</span><span class="level-sr">Not included</span></td>
-          <td role="cell"><span class="yes" aria-hidden="true">✓</span><span class="level-sr">Included</span></td>
-        </tr>
-      </tbody>
-      <tbody role="rowgroup">
-        <tr class="group-row" role="row"><th colspan="5" scope="rowgroup" role="rowheader">Automation &amp; support</th></tr>
-        <tr class="service-row" role="row">
-          <th scope="row" role="rowheader">Marketing automation and custom integrations</th>
-          <td role="cell"><span class="level-dash" aria-hidden="true">—</span><span class="level-sr">Not included</span></td>
-          <td role="cell"><span class="level-dash" aria-hidden="true">—</span><span class="level-sr">Not included</span></td>
-          <td role="cell"><span class="level-dash" aria-hidden="true">—</span><span class="level-sr">Not included</span></td>
-          <td role="cell"><span class="yes" aria-hidden="true">✓</span><span class="level-sr">Included</span></td>
-        </tr>
-        <tr class="service-row" role="row">
-          <th scope="row" role="rowheader">Strategy calls</th>
-          <td role="cell"><span class="level-dash" aria-hidden="true">—</span><span class="level-sr">Not included</span></td>
-          <td role="cell">Monthly</td>
-          <td role="cell">Biweekly</td>
-          <td role="cell">Weekly</td>
-        </tr>
-        <tr class="service-row" role="row">
-          <th scope="row" role="rowheader">Client support</th>
-          <td role="cell">Email</td>
-          <td role="cell">Priority email</td>
-          <td role="cell">Phone + email</td>
-          <td role="cell">24/7 priority</td>
-        </tr>
-      </tbody>
     </table>
-    <p class="level-note">With Gold or Platinum, you can choose one blog and one email newsletter in place of the monthly blog allotment.</p>
+    <p class="key level-note"><span class="yes" aria-hidden="true">✓</span> Included <span class="level-dash" aria-hidden="true">—</span> Not included</p>
   </div>
 </div>
+<script defer src="assets/service-levels.js?v=1"></script>
