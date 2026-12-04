@@ -45,6 +45,17 @@
     node.dataset.fdlReady = 'true';
     const id = 'fdlw-' + (++serial);
     let state = firstState(initialService(node)), photoVersion = 0;
+    const params=new URLSearchParams(node.dataset.handoff || location.search);
+    if(state.service==='residential' && params.has('notes')){
+      const scope=params.get('notes').replace(/[\u0000-\u001f]/g,' ').slice(0,480);
+      if(scope){state.note=scope;state.work='Interior woodwork';}
+    }
+    if(state.service==='wallpaper' && params.has('paperMatch')){
+      const m=({straight:'straight', 'half-drop':'half-drop',random:'random/free'})[params.get('paperMatch')];
+      const rep=Number(params.get('paperRepeat'));const sels=(params.get('paperLabel')||'').split(',').filter(x=>['pattern','repeat','lot'].includes(x));
+      if(m){state.note='Wallpaper planning notes (confirm against the roll label): '+m+' match'+(m!=='random/free'&&rep>0&&rep<=128?', '+rep+' in. vertical repeat':'')+'.'+(sels.length?' Roll-label checklist: '+sels.map(x=>({pattern:'pattern number',repeat:'match and repeat',lot:'dye lot/run'}[x])).join(', ')+'.':'');}
+    }
+    const hasHandoff=!!state.note;
     const serve = () => types[state.service];
     const txt = () => {
       const groups = summaryItems();
@@ -86,7 +97,7 @@
       let body='';
       if (state.step===0) {
         body = title('Tell us about the space.')+'<div class="fdlw-service"><label for="'+id+'-service">Type of work</label><select id="'+id+'-service" data-field="service">'+Object.entries(types).map(([key,z])=>'<option value="'+key+'" '+(key===state.service?'selected':'')+'>'+esc(z.name)+'</option>').join('')+'</select></div>'+
-          pick('room',s.room,s.rooms)+pick('wall',s.wall,s.walls);
+          (hasHandoff&&state.note?'<aside class="fdlw-nextquestion"><span>Saved to your project notes</span><p>'+esc(state.note)+'</p></aside>':'')+pick('room',s.room,s.rooms)+pick('wall',s.wall,s.walls);
       } else if (state.step===1) {
         body=title('What do you have in mind?')+pick('work',s.work,s.jobs)+pick('area',s.area,s.areas)+
         '<div class="fdlw-field"><label for="'+id+'-note">Anything else we should know? <small>Optional</small></label><textarea id="'+id+'-note" data-field="note" maxlength="500" rows="2" placeholder="'+esc(s.note)+'">'+esc(state.note)+'</textarea></div>'+
