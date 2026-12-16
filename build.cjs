@@ -125,6 +125,11 @@ const baseSchema = [
   { "@context": "https://schema.org", "@type": "Organization", "@id": `${DOMAIN}/#organization`, name: "Stoneridge Digital", url: DOMAIN, telephone: "+1-972-313-5141", email: "admin@stoneridgedigital.com", image: `${DOMAIN}/assets/og-image.png`, logo: { "@type": "ImageObject", url: `${DOMAIN}/assets/mark.png`, width: 625, height: 454 }, description: "Full-service marketing agency for local businesses — custom websites, SEO, paid ads, email content and automation.", areaServed: "United States" },
   { "@context": "https://schema.org", "@type": "WebSite", name: "Stoneridge Digital", url: DOMAIN },
 ];
+// GoHighLevel form capture, only on the generated pages that have a lead form.
+const FORM_CAPTURE = `<!-- GoHighLevel form capture. The guard stops half-filled forms from being recorded. -->
+<script>addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('button[type=submit]');if(b&&b.form&&!b.form.checkValidity())e.stopPropagation()},true)</script>
+<script src="https://link.msgsndr.com/js/external-tracking.js" data-tracking-id="tk_b48e5fa790a8439387f6bb9f85a07e6f" async></script>
+`;
 const layout = ({ title, desc, content, noindex = false, path = "index.html", ogType = "website", schema = [], stylesheet, links, tagline }) => {
   const url = `${DOMAIN}/${path === "index.html" ? "" : path}`;
   const webPageSchema = { "@context": "https://schema.org", "@type": "WebPage", "@id": `${url}#webpage`, url, name: title, description: desc, isPartOf: { "@type": "WebSite", url: DOMAIN, name: "Stoneridge Digital" }, about: { "@id": `${DOMAIN}/#organization` } };
@@ -172,6 +177,7 @@ ${content}
 </main>
 ${footer(links, tagline)}
 <script defer src="assets/app.min.js?v=${V}"></script>
+${["book.html", "contact.html"].includes(path) ? FORM_CAPTURE.trimEnd() : ""}
 </body>
 </html>`;
 };
