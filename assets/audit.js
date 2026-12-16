@@ -8,9 +8,10 @@
 
   /* ---------- CONFIG ---------- */
   const CONFIG = {
-    // Optional: a Google PageSpeed Insights API key raises rate limits.
-    // Get one free at https://developers.google.com/speed/docs/insights/v5/get-started
-    // The tool works without a key for low volume.
+    // Needed for live scans: without a key Google counts every keyless site against one shared
+    // daily limit, and that limit is normally used up. Get one free at
+    // https://developers.google.com/speed/docs/insights/v5/get-started
+    // Visitors can see this key, so restrict it to the PageSpeed Insights API and to stoneridgedigital.com.
     PSI_KEY: "",
     // Web3Forms access key — receives every audit lead at admin@stoneridgedigital.com.
     // Free key at https://web3forms.com (enter admin@stoneridgedigital.com as the email).
@@ -30,6 +31,9 @@
     if (!u || !u.includes(".")) return null;
     return "https://" + u;
   };
+
+  // Audit titles, web addresses and error text are printed into the page, so "<title>" must show as text.
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
   const grade = (v) => v >= 90 ? "good" : v >= 50 ? "ok" : "bad";
 
@@ -69,7 +73,10 @@
     const res = await fetch(base + "?" + params.toString());
     if (!res.ok) {
       const body = await res.json().catch(() => ({}));
-      throw new Error(body.error && body.error.message ? body.error.message : "PSI request failed (" + res.status + ")");
+      const ex = new Error(body.error && body.error.message ? body.error.message : "PSI request failed (" + res.status + ")");
+      // Google's limit, a bad key or a Google outage: nothing the visitor can fix.
+      ex.ours = res.status === 429 || res.status === 403 || /quota|rate.?limit|api key/i.test(ex.message);
+      throw ex;
     }
     return res.json();
   }
@@ -141,7 +148,7 @@
     const oc = grade(r.overall);
     const findingRows = r.findings.map(f => {
       const icon = f.state === "pass" ? "✓" : f.state === "fail" ? "✕" : "!";
-      return `<div class="finding ${f.state}"><span class="badge">${icon}</span><div><b>${f.label}</b><p>${f.detail}</p></div></div>`;
+      return `<div class="finding ${f.state}"><span class="badge">${icon}</span><div><b>${esc(f.label)}</b><p>${esc(f.detail)}</p></div></div>`;
     }).join("");
 
     const pm = r.perfMetrics;
@@ -157,7 +164,7 @@
       <div class="report-head">
         <div>
           <p class="eyebrow">Your Stoneridge audit</p>
-          <div class="site">${host}</div>
+          <div class="site">${esc(host)}</div>
           <small>Analyzed on mobile · powered by Google Lighthouse</small>
         </div>
         <div class="overall"><div><small style="color:var(--sage-dim);">Overall</small><div class="big ${oc}">${r.overall}</div></div></div>
@@ -181,12 +188,12 @@
         <h3 class="h-md" style="font-size:1.6rem;margin-bottom:10px;">Want us to fix every one of these for you?</h3>
         <p style="color:rgba(244,237,219,0.85);max-width:52ch;margin:0 auto 22px;">This is just the surface. Book a call and we'll walk through what these results mean for your business — and how we'd approach them.</p>
         <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;">
-          <a href="/#book" class="btn btn-copper btn-lg" data-hover>Book a strategy call</a>
+          <a href="/book.html?track=new" class="btn btn-copper btn-lg" data-hover>Book a strategy call</a>
           <a href="/#contact" class="btn btn-ghost on-dark btn-lg" data-hover>Get in touch</a>
         </div>
         <p class="emailed-note" id="emailNote">${meta.emailed
-          ? `✓ A full copy of this report is on its way to <b>${meta.email}</b>.`
-          : `We saved your results${meta.email ? " for " + meta.email : ""}. ${meta.emailErr || ""}`}</p>
+          ? `✓ Our team has this report too, and we'll follow up at <b>${esc(meta.email)}</b>.`
+          : `Want to talk it through? Call <a href="tel:9723135141">972-313-5141</a>.`}</p>
       </div>`;
 
     // animate gauges
@@ -196,6 +203,47 @@
         requestAnimationFrame(() => { c.style.strokeDashoffset = c.getAttribute("data-target"); });
       });
     });
+  }
+
+  /* ---------- No live scan: say so plainly and keep the request ---------- */
+  function renderManual(url, lead, sent) {
+    const host = esc(url.replace(/^https?:\/\//, ""));
+    $("#reportBody").innerHTML = `
+      <div class="report-head">
+        <div>
+          <p class="eyebrow">Your Stoneridge audit</p>
+          <div class="site">${host}</div>
+        </div>
+      </div>
+      <div class="report-cta">
+        <h3 class="h-md" style="font-size:1.6rem;margin-bottom:10px;">${sent ? "We have your request." : "We couldn't run your audit just now."}</h3>
+        <p style="color:rgba(244,237,219,0.85);max-width:52ch;margin:0 auto 22px;">${sent
+          ? `The live scanner is at its limit right now, so we'll run this one ourselves and email it to <b>${esc(lead.email)}</b> within one business day.`
+          : `The live scanner is at its limit and your request didn't go through. Please call <a href="tel:9723135141" style="color:inherit;">972-313-5141</a> or email <a href="mailto:admin@stoneridgedigital.com" style="color:inherit;">admin@stoneridgedigital.com</a> and we'll take care of it.`}</p>
+        <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;">
+          <a href="/book.html?track=new" class="btn btn-copper btn-lg" data-hover>Book a strategy call</a>
+        </div>
+      </div>`;
+  }
+
+  async function emailManual(url, lead, reason) {
+    const host = url.replace(/^https?:\/\//, "");
+    const res = await fetch("https://api.web3forms.com/submit", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({
+        access_key: CONFIG.WEB3FORMS_KEY,
+        subject: `Manual audit needed — ${host}`,
+        from_name: "Stoneridge Digital Audit Tool",
+        name: lead.name,
+        email: lead.email,
+        replyto: lead.email,
+        website: host,
+        message: `The live scan did not run, so this visitor has no report yet.\n\nName:  ${lead.name}\nEmail: ${lead.email}\nSite:  ${host}\n\nWhy: ${reason}`,
+      }),
+    });
+    const data = await res.json().catch(() => ({}));
+    return !!data.success;
   }
 
   /* ---------- Email the lead + report to admin@ (and enable visitor auto-reply) ---------- */
@@ -264,14 +312,16 @@ LEAD
       const data = await runPSI(url);
       report = parseReport(data, url);
     } catch (ex) {
-      // Graceful fallback: still capture the lead, tell them a manual audit is coming
+      const sent = await emailManual(url, lead, ex.message || "network error").catch(() => false);
       clearInterval(scanTimer);
-      show("form");
-      err.innerHTML = "We couldn't auto-scan that URL right now (" + (ex.message || "network error") +
-        "). Double-check the domain, or <a href='/#contact' style='color:var(--copper-bright);text-decoration:underline;'>request a manual audit</a> and we'll email it to you.";
-      err.style.display = "block";
-      // fire the lead anyway so admin@ still hears about it
-      emailReport({ url, scores: {}, overall: 0, findings: [], perfMetrics: {} }, lead).catch(() => {});
+      if (ex.ours) {
+        show("report"); renderManual(url, lead, sent); window.scrollTo({ top: 0, behavior: "smooth" });
+      } else {
+        show("form");
+        err.innerHTML = "We couldn't reach that website. Check the address and try again" +
+          (sent ? ". If it's correct, you don't need to do anything else: we have your request and will follow up by email." : ", or call us at <a href='tel:9723135141' style='color:inherit;text-decoration:underline;'>972-313-5141</a>.");
+        err.style.display = "block";
+      }
       return;
     }
 
